@@ -23,7 +23,7 @@ export const cities: City[] = [
     slug: "dubai",
     name: "Dubai",
     readme: {
-      title: "Hiring a web development agency in Dubai",
+      title: "Choosing a web development company in Dubai",
       summary:
         "Dubai has the larger group of agencies in this directory. Several run sales and project management in the city and build somewhere else, so ask where the developers sit before you compare rates.",
       sections: [
@@ -55,7 +55,7 @@ export const cities: City[] = [
     slug: "abu-dhabi",
     name: "Abu Dhabi",
     readme: {
-      title: "Hiring a web development agency in Abu Dhabi",
+      title: "How the web development companies in Abu Dhabi differ",
       summary:
         "Four of the agencies on this page are based in Abu Dhabi. Musemind is headquartered in Dubai and lists an Abu Dhabi office on Clutch, so ask who would attend meetings in the city.",
       sections: [

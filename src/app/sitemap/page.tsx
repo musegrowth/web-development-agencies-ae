@@ -37,7 +37,7 @@ export default function SitemapPage() {
     {
       title: "Agencies by City",
       links: cityPages().map(({ slug, city }) => ({
-        label: `Web Development Agencies in ${city.name}`,
+        label: `Web Development Companies in ${city.name}`,
         href: `/categories/${slug}/${city.slug}`,
       })),
     },

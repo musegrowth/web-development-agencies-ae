@@ -42,9 +42,10 @@ export const metadata: Metadata = {
   description: siteConfig.description,
   keywords: [
     "web development agencies UAE",
+    "web development company UAE",
     "web development company Dubai",
     "website development Dubai",
-    "web development company Abu Dhabi",
+    "web development companies in Abu Dhabi",
     "ecommerce development UAE",
     "Shopify developers Dubai",
     "Arabic website development",

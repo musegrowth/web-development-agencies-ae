@@ -113,7 +113,7 @@ export const faqs = [
       "Each agency gets a score out of 10 on four equally weighted pillars. Design taste is a review of the agency’s own website on desktop and mobile, plus an automated accessibility test. Process looks at whether it explains how it plans, tests, hands over and supports a build. Results covers its Clutch rating, review volume, named clients and measured outcomes. Team depth covers size, years in business, in-house disciplines, named leaders and its UAE address. The total is the average, and the highest total ranks first.",
   },
   {
-    question: "How much does a web development agency in UAE cost?",
+    question: "How much does a web development company in UAE charge?",
     answer:
       "Among the agencies listed here, Clutch shows hourly rates from $25 to $49 for Shakuro, Lumitech, CodeFulcrum, Digital Gravity and OrientMCT, $50 to $99 for Musemind, Blink22, Projecx, Digitance Pro and MMB Technology, $100 to $149 for Blue Beetle and $150 to $199 for Tequila. Minimum projects run from $1,000 at Digital Gravity, Projecx and Digitance Pro to $25,000 at Blink22. For a whole project, Blue Beetle publishes a range: most of its websites cost between AED 60,000 and AED 150,000.",
   },
@@ -123,7 +123,7 @@ export const faqs = [
       "It plans, builds and launches websites, online stores and web apps. The work covers choosing a platform, coding the front end, setting up the CMS or database, connecting payments and other systems, testing and going live. Most agencies also offer maintenance afterwards. Some, such as Blue Beetle and Tequila, design the site as well, so you do not need a separate design studio.",
   },
   {
-    question: "How do I choose a web development agency in UAE?",
+    question: "How do I choose a web development company in UAE?",
     answer:
       "Shortlist three agencies that have built something of your size on the platform you want. Open their live client sites on a phone, run one through Google’s PageSpeed Insights and try the Arabic version if you need one. On Clutch, look at the number of reviews as well as the rating, because 4.9 from 50 reviews tells you more than 5.0 from 5. Then ask each agency who will write the code and who owns it at the end.",
   },

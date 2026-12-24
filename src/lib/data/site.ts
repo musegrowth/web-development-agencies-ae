@@ -54,8 +54,9 @@ export const footerNav: { title: string; links: NavLink[] }[] = [
     links: [
       { label: "Categories", href: "/categories" },
       { label: "All Agencies", href: "/agencies" },
-      { label: "Agencies in Dubai", href: "/categories/web-development/dubai" },
-      { label: "Agencies in Abu Dhabi", href: "/categories/web-development/abu-dhabi" },
+      { label: "Web Development Company UAE", href: "/categories/web-development" },
+      { label: "Web Development Company Dubai", href: "/categories/web-development/dubai" },
+      { label: "Web Development Companies in Abu Dhabi", href: "/categories/web-development/abu-dhabi" },
     ],
   },
   {

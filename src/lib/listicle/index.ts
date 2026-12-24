@@ -136,13 +136,13 @@ function cityFaqs(city: City, agencies: ListicleAgency[]): Listicle["faqs"] {
 
   return [
     {
-      question: `Which are the top web development agencies in ${city.name}?`,
+      question: `Which are the best web development companies in ${city.name}?`,
       answer: `${top} lead our ${rankingYear} list of ${agencies.length} agencies ${presence(city, agencies)}. The order comes from the average of four scores out of 10: design taste, process, results and team depth.`,
     },
     ...(rates && minimums
       ? [
           {
-            question: `How much does a web development agency in ${city.name} cost?`,
+            question: `How much does a web development company in ${city.name} charge?`,
             answer: `On Clutch, agencies on this page list hourly rates from ${rates} and minimum projects from ${minimums}, in US dollars. Those are starting points, so ask for a written quote against your own scope.`,
           },
         ]
@@ -166,8 +166,8 @@ export function getCityListicle(slug: string, citySlug: string): Listicle | unde
     city: { slug: city.slug, name: city.name },
     heading,
     metaTitle: heading,
-    metaDescription: `Compare ${agencies.length} web development agencies ${presence(city, agencies)}, scored on design taste, process, results and team depth. See rates, team sizes and clients.`,
-    subheading: `${agencies.length} agencies ${presence(city, agencies)} that build websites, online stores and web apps, scored on design taste, process, results and team depth.`,
+    metaDescription: `Compare ${agencies.length} web development companies in ${city.name} by score, hourly rate, team size and past clients. Free to use, and nobody can pay for a higher place.`,
+    subheading: `Compare ${agencies.length} web development companies in ${city.name} that build websites, online stores and web apps. Each is scored on design taste, process, results and team depth.`,
     description: `Web development agencies ${presence(city, agencies)}.`,
     readme: city.readme,
     faqs: cityFaqs(city, agencies),
