@@ -17,7 +17,7 @@ export function FeaturedAgencies() {
   if (agencies.length === 0) return null;
 
   return (
-    <Section className="bg-background">
+    <Section className="bg-background pb-4 sm:pb-10 lg:pb-10">
       <Container size="wide">
         <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-end">
           <SectionHeading

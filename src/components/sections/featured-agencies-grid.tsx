@@ -3,6 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import {
+  ArrowLeft,
   ArrowRight,
   ArrowUpRight,
   Layers,
@@ -236,21 +237,82 @@ function Pagination({
 /*  Grid                                                                      */
 /* -------------------------------------------------------------------------- */
 
+const arrowButton =
+  "grid size-12 place-items-center rounded-full border transition-opacity focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:opacity-35";
+
+/** Phones: one card at a time, moved by swipe or the arrows. Tablet and desktop: a grid. */
 export function FeaturedAgenciesGrid({ agencies }: { agencies: ListicleAgency[] }) {
   const [page, setPage] = React.useState(0);
   const pages = Math.ceil(agencies.length / PAGE_SIZE);
   const visible = agencies.slice(page * PAGE_SIZE, page * PAGE_SIZE + PAGE_SIZE);
 
+  const track = React.useRef<HTMLUListElement>(null);
+  const [slide, setSlide] = React.useState(0);
+
+  /** Distance from one card to the next, gap included. */
+  const step = () => {
+    const cards = track.current?.children;
+    if (!cards || cards.length < 2) return 0;
+    return (cards[1] as HTMLElement).offsetLeft - (cards[0] as HTMLElement).offsetLeft;
+  };
+
+  const onScroll = () => {
+    const width = step();
+    if (track.current && width > 0) setSlide(Math.round(track.current.scrollLeft / width));
+  };
+
+  const goTo = (index: number) => {
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    track.current?.scrollTo({ left: index * step(), behavior: calm ? "auto" : "smooth" });
+  };
+
+  const changePage = (next: number) => {
+    setPage(next);
+    setSlide(0);
+    track.current?.scrollTo({ left: 0 });
+  };
+
   return (
     <>
-      <ul aria-live="polite" className="mt-8 grid sm:mt-12 grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <ul
+        ref={track}
+        onScroll={onScroll}
+        className="no-scrollbar relative -mx-5 mt-8 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-3 sm:mx-0 sm:mt-12 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:p-0 lg:grid-cols-3"
+      >
         {visible.map((agency) => (
-          <li key={agency.slug} className="h-full">
+          <li key={agency.slug} className="w-full shrink-0 snap-start sm:h-full sm:w-auto">
             <FeaturedAgencyCard agency={agency} />
           </li>
         ))}
       </ul>
-      {pages > 1 ? <Pagination page={page} pages={pages} onChange={setPage} /> : null}
+
+      {visible.length > 1 ? (
+        <div className="mt-4 flex items-center justify-center gap-3 sm:hidden">
+          <button
+            type="button"
+            onClick={() => goTo(slide - 1)}
+            disabled={slide === 0}
+            aria-label="Previous agency"
+            className={cn(arrowButton, "border-border-strong bg-elevated text-foreground")}
+          >
+            <ArrowLeft aria-hidden className="size-5" />
+          </button>
+          <button
+            type="button"
+            onClick={() => goTo(slide + 1)}
+            disabled={slide >= visible.length - 1}
+            aria-label="Next agency"
+            className={cn(arrowButton, "border-foreground bg-foreground text-background")}
+          >
+            <ArrowRight aria-hidden className="size-5" />
+          </button>
+          <p role="status" className="sr-only">
+            Agency {slide + 1} of {visible.length}
+          </p>
+        </div>
+      ) : null}
+
+      {pages > 1 ? <Pagination page={page} pages={pages} onChange={changePage} /> : null}
     </>
   );
 }

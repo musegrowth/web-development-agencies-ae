@@ -53,7 +53,7 @@ export function ComparisonTable() {
   ];
 
   return (
-    <Section id="compare" aria-labelledby="compare-heading" className="bg-background pb-0 sm:pb-0 lg:pb-0">
+    <Section id="compare" aria-labelledby="compare-heading" className="bg-background pb-0 pt-8 sm:pb-0 sm:pt-12 lg:pb-0 lg:pt-12">
       <Container size="wide">
         <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-end">
           <SectionHeading
