@@ -7,7 +7,7 @@ import { AgenciesBrowser } from "@/components/agencies-browser";
 import { Container, Section } from "@/components/ui/container";
 
 export const metadata = pageMetadata({
-  title: `Top Web Development Agencies in the UAE in ${rankingYear}`,
+  title: `Top Web Development Agencies in UAE in ${rankingYear}`,
   absoluteTitle: true,
   description:
     "Every UAE web development agency we list, highest score first. Filter by service, industry, team size and emirate, then open any agency's profile.",
@@ -33,7 +33,7 @@ export default function AgenciesPage() {
   return (
     <>
       <PageHeader
-        title={`Top web development agencies in the UAE in ${rankingYear}`}
+        title={`Top web development agencies in UAE in ${rankingYear}`}
         description={sentences.join(" ")}
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Agencies" }]}
         className="pb-20 sm:pb-24"

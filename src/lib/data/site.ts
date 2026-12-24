@@ -1,6 +1,6 @@
 export const siteConfig = {
   name: "Web Development Agencies AE",
-  tagline: "Find the Top Web Development Agencies in the UAE",
+  tagline: "Find the Top Web Development Agencies in UAE",
   description:
     "A directory of web development agencies based in the UAE, scored on design taste, process, results and team depth.",
   url: "https://www.webdevelopmentagencies.ae",

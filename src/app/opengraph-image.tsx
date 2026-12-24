@@ -62,7 +62,7 @@ export default function OpengraphImage() {
               maxWidth: 980,
             }}
           >
-            Top web development agencies in the UAE
+            Top web development agencies in UAE
           </div>
           <div style={{ width: 220, height: 10, borderRadius: 5, background: RED, marginTop: 28 }} />
           <div style={{ display: "flex", fontSize: 30, marginTop: 32, color: "rgba(255,255,255,0.88)" }}>

@@ -371,7 +371,7 @@ export default function HowWeRankPage() {
           </nav>
 
           <h1 className="max-w-6xl text-balance text-5xl font-medium leading-[1.02] tracking-[-0.035em] text-foreground sm:text-6xl">
-            How we rank web development agencies in the UAE
+            How we rank web development agencies in UAE
           </h1>
 
           <Lead

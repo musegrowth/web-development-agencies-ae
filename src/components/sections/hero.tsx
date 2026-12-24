@@ -58,7 +58,7 @@ export function Hero() {
                 />
               </svg>
             </span>{" "}
-            agencies in the UAE, {rankingYear}
+            agencies in UAE, {rankingYear}
           </motion.h1>
 
           <motion.p

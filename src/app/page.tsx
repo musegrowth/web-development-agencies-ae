@@ -12,7 +12,7 @@ import { HiringGuide } from "@/components/sections/hiring-guide";
 import { FAQ } from "@/components/sections/faq";
 
 export const metadata = pageMetadata({
-  title: `Top Web Development Agencies in the UAE (${rankingYear})`,
+  title: `Top Web Development Agencies in UAE (${rankingYear})`,
   description: `Compare the top web development agencies in Dubai and the UAE for ${rankingYear} scored on design taste, process, results and team depth. No paid placement.`,
   path: "/",
   absoluteTitle: true,
@@ -67,7 +67,7 @@ export default function HomePage() {
       },
       {
         "@type": "ItemList",
-        name: `Top web development agencies in the UAE in ${rankingYear}`,
+        name: `Top web development agencies in UAE in ${rankingYear}`,
         numberOfItems: ranked.length,
         itemListElement: ranked.map((agency) => ({
           "@type": "ListItem",
