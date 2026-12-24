@@ -110,7 +110,7 @@ export const faqs = [
   {
     question: `How do you rank web development agencies in the UAE in ${rankingYear}?`,
     answer:
-      "The current order follows the number of client reviews each agency has on Clutch, highest first. To be listed, an agency must show Dubai or another emirate as its base and offer web development as a service. We have also published a scoring method with four pillars: build quality, process, results and team depth. No agency has been scored on it yet, and the site will say so until that changes.",
+      "Our editors set the current order, using the number of client reviews on Clutch as a guide. It is not a strict count, so an agency can sit above one with more reviews. To be listed, an agency must show Dubai or another emirate as its base and offer web development as a service. We have also published a scoring method with four pillars: build quality, process, results and team depth. No agency has been scored on it yet, and the site will say so until that changes.",
   },
   {
     question: "How much does a web development agency in Dubai cost?",

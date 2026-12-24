@@ -243,6 +243,6 @@ export const methodologyFaqs = [
   {
     question: "How often do rankings change?",
     answer:
-      "The current order changes when we refresh the Clutch review counts. Once scores are published, they are recalculated monthly and each scored agency is re-verified every 90 days. An agency that fails re-verification is flagged, then removed if the issue is not fixed within 30 days.",
+      "Our editors review the current order when we refresh the Clutch review counts. Once scores are published, they are recalculated monthly and each scored agency is re-verified every 90 days. An agency that fails re-verification is flagged, then removed if the issue is not fixed within 30 days.",
   },
 ];

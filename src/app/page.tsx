@@ -38,7 +38,7 @@ export default function HomePage() {
       ? [
           {
             question: `Which are the top web development agencies in the UAE in ${rankingYear}?`,
-            answer: `Listed by number of Clutch reviews, the first five are ${listNames(top)}. The comparison table on this page shows all ${ranked.length} agencies with their rating, reviews, hourly rate, minimum project and team size. The order reflects review volume, not a judgement of whose work is best, so check that an agency has built something like your project.`,
+            answer: `The first five on our list are ${listNames(top)}. The comparison table on this page shows all ${ranked.length} agencies with their rating, reviews, hourly rate, minimum project and team size. Our editors set the order, using Clutch review count as a guide, and no agency has been scored yet, so check that an agency has built something like your project.`,
           },
         ]
       : []),

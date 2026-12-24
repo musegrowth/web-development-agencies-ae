@@ -376,7 +376,7 @@ export default function HowWeRankPage() {
 
           <Lead
             className="mt-6 max-w-3xl"
-            lead="Today, agencies are listed by number of Clutch reviews. No agency has an editorial score yet."
+            lead="Today, our editors set the order, using Clutch review count as a guide. No agency has an editorial score yet."
             rest="This page sets out the scoring method that will replace that order: four equal pillars, the same for every agency. Listing is free and no position can be bought."
           />
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">

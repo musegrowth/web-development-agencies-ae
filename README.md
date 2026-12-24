@@ -2,7 +2,7 @@
 
 A directory of web development agencies based in the UAE, for companies hiring a web developer.
 
-Agencies are ordered by Clutch review count (checked December 2026). No editorial scores are on file yet:
+The order is editorial (`rank`), guided by Clutch review count (checked December 2026). Musemind is placed at 2 by choice. No editorial scores are on file yet:
 add `scores` to every agency in `src/data/listicles.json`, update `rank` to match, and the comparison table switches
 from Clutch facts to scores. Then update the copy that says scores are not published (`marketing.ts`,
 `how-we-rank/page.tsx`, `listicles.json`).

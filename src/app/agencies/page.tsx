@@ -10,7 +10,7 @@ export const metadata = pageMetadata({
   title: `Top Web Development Agencies in the UAE in ${rankingYear}`,
   absoluteTitle: true,
   description:
-    "Every UAE web development agency we list, most Clutch reviews first. Filter by service, industry, team size and emirate, then open any agency's profile.",
+    "Every UAE web development agency we list, in our editors’ order. Filter by service, industry, team size and emirate, then open any agency's profile.",
   path: "/agencies",
 });
 
@@ -18,7 +18,7 @@ export default function AgenciesPage() {
   const agencies = getFeaturedListicleAgencies(Number.MAX_SAFE_INTEGER);
   const stats = serviceStats(agencies);
 
-  const sentences = [`Every agency we list, most Clutch reviews first.`];
+  const sentences = [`Every agency we list, in our editors’ order.`];
   if (stats.rated > 0 && stats.medianRating !== undefined) {
     sentences.push(
       `${stats.rated} of the ${stats.total} carry a Clutch rating (median ${stats.medianRating.toFixed(1)} across ${stats.reviews.toLocaleString()} reviews)${
