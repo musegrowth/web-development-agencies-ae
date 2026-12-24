@@ -37,9 +37,9 @@
           "slug": "web-development",
           "name": "Web Development",
           "flag": "featured",
-          "meta_title": "Top Web Development Agencies in UAE 2027",
-          "meta_description": "Compare the top web development agencies in UAE for 2027, based in Dubai and Abu Dhabi. Scored on design taste, process, results and team depth.",
-          "heading": "Top Web Development Agencies in UAE 2027",
+          "meta_title": "UAE Web Development Agency Rankings 2027",
+          "meta_description": "The full 2027 ranking of web development agencies in UAE, with four scores each, hourly rates, team sizes and Clutch reviews. Filter by city or team size.",
+          "heading": "UAE Web Development Agency Rankings 2027",
           "subheading": "Agencies in Dubai and Abu Dhabi that build websites, online stores and web apps, scored on design taste, process, results and team depth.",
           "description": "Web development agencies plan, build and maintain websites and web applications. Every agency here lists Dubai or Abu Dhabi as a base and web development as a service on Clutch.",
           "readme": {
@@ -316,9 +316,62 @@
               }
             },
             {
+              "slug": "blue-beetle",
+              "agency_title": "Blue Beetle",
+              "rank": 5,
+              "logo": {
+                "initials": "BB",
+                "url": "/logos/blue-beetle.png"
+              },
+              "tagline": "Website design and build agency",
+              "description": "Dubai agency founded in 2004 that builds most of its websites on Webflow, with WordPress or Strapi where a project needs them. The team works remotely. Clients include Select Group, Rove Hotels, Shaza Hotels and Ali & Sons.",
+              "location": {
+                "city": "Dubai",
+                "state": "Dubai",
+                "country": "United Arab Emirates"
+              },
+              "team_size": "10 - 49",
+              "founded": 2004,
+              "min_project": "$10,000+",
+              "hourly_rate": "$100 - $149/hr",
+              "rating": 4.9,
+              "reviews": 11,
+              "rating_source": "Clutch",
+              "badges": [],
+              "services": [
+                "Web Development",
+                "Web Design",
+                "Webflow Development",
+                "Web App Development",
+                "SEO",
+                "UI/UX Design"
+              ],
+              "industries": [
+                "Hospitality",
+                "Real Estate",
+                "Business Services",
+                "Consumer"
+              ],
+              "highlights": [
+                "Publishes its prices: most websites cost AED 60,000 to AED 150,000",
+                "Clients include Select Group, Rove Hotels and Shaza Hotels"
+              ],
+              "website_url": "",
+              "linkedin_url": "",
+              "clutch_url": "",
+              "designrush_url": "",
+              "scores": {
+                "design_taste": 7.5,
+                "process": 8,
+                "results": 9,
+                "team_depth": 7
+              },
+              "pricing_model": "Fee agreed per proposal"
+            },
+            {
               "slug": "codefulcrum",
               "agency_title": "CodeFulcrum",
-              "rank": 5,
+              "rank": 6,
               "logo": {
                 "initials": "C",
                 "url": "/logos/codefulcrum.png"
@@ -367,59 +420,6 @@
                 "team_depth": 9.5
               },
               "pricing_model": "Fixed, T&M or staff augmentation"
-            },
-            {
-              "slug": "blue-beetle",
-              "agency_title": "Blue Beetle",
-              "rank": 6,
-              "logo": {
-                "initials": "BB",
-                "url": "/logos/blue-beetle.png"
-              },
-              "tagline": "Website design and build agency",
-              "description": "Dubai agency founded in 2004 that builds most of its websites on Webflow, with WordPress or Strapi where a project needs them. The team works remotely. Clients include Select Group, Rove Hotels, Shaza Hotels and Ali & Sons.",
-              "location": {
-                "city": "Dubai",
-                "state": "Dubai",
-                "country": "United Arab Emirates"
-              },
-              "team_size": "10 - 49",
-              "founded": 2004,
-              "min_project": "$10,000+",
-              "hourly_rate": "$100 - $149/hr",
-              "rating": 4.9,
-              "reviews": 11,
-              "rating_source": "Clutch",
-              "badges": [],
-              "services": [
-                "Web Development",
-                "Web Design",
-                "Webflow Development",
-                "Web App Development",
-                "SEO",
-                "UI/UX Design"
-              ],
-              "industries": [
-                "Hospitality",
-                "Real Estate",
-                "Business Services",
-                "Consumer"
-              ],
-              "highlights": [
-                "Publishes its prices: most websites cost AED 60,000 to AED 150,000",
-                "Clients include Select Group, Rove Hotels and Shaza Hotels"
-              ],
-              "website_url": "",
-              "linkedin_url": "",
-              "clutch_url": "",
-              "designrush_url": "",
-              "scores": {
-                "design_taste": 7.5,
-                "process": 8,
-                "results": 7,
-                "team_depth": 7
-              },
-              "pricing_model": "Fee agreed per proposal"
             },
             {
               "slug": "projecx",

@@ -19,12 +19,10 @@ export function Logo({
         className,
       )}
     >
-      <span className="relative grid size-7 place-items-center rounded-[0.55rem] bg-primary text-primary-foreground transition-transform duration-300 group-hover:-rotate-6">
-        {/* Khatam: the eight-point star of Islamic geometry. */}
-        <svg aria-hidden viewBox="0 0 32 32" className="size-6 text-white" fill="currentColor">
-          <rect x="7.5" y="7.5" width="17" height="17" />
-          <rect x="7.5" y="7.5" width="17" height="17" transform="rotate(45 16 16)" />
-          <circle cx="16" cy="16" r="4.5" className="text-cta" />
+      <span className="relative grid size-7 place-items-center rounded-full bg-primary text-primary-foreground transition-transform duration-300 group-hover:-rotate-6">
+        {/* Two code brackets, locked together. Same mark as app/icon1.svg. */}
+        <svg aria-hidden viewBox="0 0 32 32" className="size-7">
+          <path d="M14.6 6.6 7.4 14.4l7.2 7.8M17.4 9.8l7.2 7.8-7.2 7.8" fill="none" stroke="currentColor" strokeWidth="4.6" />
         </svg>
       </span>
       <span className="leading-tight">

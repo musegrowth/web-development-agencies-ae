@@ -18,9 +18,7 @@ export default function AppleIcon() {
         }}
       >
         <svg width="150" height="150" viewBox="0 0 32 32">
-          <rect x="8.5" y="8.5" width="15" height="15" fill="#FFFFFF" />
-          <rect x="8.5" y="8.5" width="15" height="15" fill="#FFFFFF" transform="rotate(45 16 16)" />
-          <circle cx="16" cy="16" r="4" fill="#C8102E" />
+          <path d="M14.6 6.6 7.4 14.4l7.2 7.8M17.4 9.8l7.2 7.8-7.2 7.8" fill="none" stroke="#FFFFFF" strokeWidth="4.6" />
         </svg>
       </div>
     ),

@@ -1,0 +1,74 @@
+{
+  "lumitech": {
+    "design_taste": [1.5, 2, 1.5, 1.5, 1],
+    "process": [2, 2, 2, 2, 2],
+    "results": [2, 2, 2, 2, 2],
+    "team_depth": [2, 1, 2, 2, 2]
+  },
+  "musemind": {
+    "design_taste": [2, 1.5, 1.5, 1.5, 2],
+    "process": [2, 2, 2, 2, 2],
+    "results": [2, 2, 2, 2, 0],
+    "team_depth": [2, 1.5, 2, 2, 2]
+  },
+  "blink22": {
+    "design_taste": [1.5, 1.5, 1.5, 1.5, 1],
+    "process": [2, 2, 2, 2, 2],
+    "results": [2, 1.5, 2, 2, 0],
+    "team_depth": [2, 2, 2, 2, 2]
+  },
+  "shakuro": {
+    "design_taste": [2, 2, 1.5, 1.5, 2],
+    "process": [1, 2, 1, 1, 2],
+    "results": [2, 2, 2, 2, 2],
+    "team_depth": [2, 2, 2, 0, 2]
+  },
+  "blue-beetle": {
+    "design_taste": [1.5, 1.5, 1.5, 1.5, 1.5],
+    "process": [2, 2, 2, 0, 2],
+    "results": [2, 1, 2, 2, 2],
+    "team_depth": [1, 2, 1, 2, 1]
+  },
+  "codefulcrum": {
+    "design_taste": [1.5, 1.5, 1, 1, 2],
+    "process": [1, 1, 1, 1, 1],
+    "results": [2, 1, 2, 2, 2],
+    "team_depth": [2, 1.5, 2, 2, 2]
+  },
+  "projecx": {
+    "design_taste": [1.5, 2, 1.5, 2, 2],
+    "process": [2, 2, 1, 0, 2],
+    "results": [0, 0, 2, 2, 2],
+    "team_depth": [2, 1.5, 2, 0, 2]
+  },
+  "digital-gravity": {
+    "design_taste": [1, 1.5, 1, 1, 1],
+    "process": [2, 2, 1, 1, 2],
+    "results": [2, 1, 2, 2, 0],
+    "team_depth": [2, 2, 1, 0, 2]
+  },
+  "digitance-pro": {
+    "design_taste": [1.5, 2, 1.5, 1.5, 2],
+    "process": [2, 2, 2, 1, 2],
+    "results": [0, 0, 2, 2, 0],
+    "team_depth": [1, 1.5, 1, 0, 1]
+  },
+  "mmb-technology": {
+    "design_taste": [1, 1, 1.5, 1, 1.5],
+    "process": [1, 1, 1, 0, 2],
+    "results": [0, 0, 1, 2, 0],
+    "team_depth": [2, 2, 2, 2, 2]
+  },
+  "tequila": {
+    "design_taste": [1, 1.5, 1, 1.5, 1.5],
+    "process": [0, 1, 1, 0, 2],
+    "results": [2, 0.5, 2, 2, 0],
+    "team_depth": [1, 1.5, 1, 1, 2]
+  },
+  "orientmct": {
+    "design_taste": [1, 1, 1, 1, 0],
+    "process": [1, 0, 2, 0, 2],
+    "results": [0, 0, 2, 1, 0],
+    "team_depth": [1, 2, 2, 0, 2]
+  }
+}

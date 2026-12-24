@@ -31,17 +31,15 @@ export default function OpengraphImage() {
             style={{
               width: 72,
               height: 72,
-              borderRadius: 18,
-              background: "#FFFFFF",
+              borderRadius: 36,
+              background: GREEN,
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
             }}
           >
-            <svg width="50" height="50" viewBox="0 0 32 32">
-              <rect x="7" y="7" width="18" height="18" fill={GREEN} />
-              <rect x="7" y="7" width="18" height="18" fill={GREEN} transform="rotate(45 16 16)" />
-              <circle cx="16" cy="16" r="4.5" fill={RED} />
+            <svg width="72" height="72" viewBox="0 0 32 32">
+              <path d="M14.6 6.6 7.4 14.4l7.2 7.8M17.4 9.8l7.2 7.8-7.2 7.8" fill="none" stroke="#FFFFFF" strokeWidth="4.6" />
             </svg>
           </div>
           <div style={{ display: "flex", fontSize: 34, fontWeight: 700 }}>

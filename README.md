@@ -3,7 +3,9 @@
 A directory of web development agencies based in UAE, for companies hiring a web developer.
 
 Agencies are ranked by total score. The points behind every score are in `docs/scoring-2026-12.md`; the method is on
-`/how-we-rank`. When you re-score, update `scores` and `rank` together in `src/data/listicles.json`.
+`/how-we-rank`. When you re-score, update `src/data/checks.json`, then `scores` and
+`rank` in `src/data/listicles.json`. The build fails if they do not add up. The worked example on `/how-we-rank` is in
+`src/lib/data/methodology.ts`.
 
 ## City pages
 

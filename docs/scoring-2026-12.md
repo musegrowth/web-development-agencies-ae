@@ -48,7 +48,7 @@ Team 50+ = 2, 10+ = 1. Years 10+ = 2, 5+ = 1.5, fewer = 1. "0" means not found o
 | Blink22 | 2 | 1.5 | 2 | 2 | 0 | 7.5 |
 | Shakuro | 2 | 2 | 2 | 2 | 2 | 10 |
 | CodeFulcrum | 2 | 1 | 2 | 2 | 2 | 9 |
-| Blue Beetle | 2 | 1 | 2 | 2 | 0 | 7 |
+| Blue Beetle | 2 | 1 | 2 | 2 | 2 | 9 |
 | Digital Gravity | 2 | 1 | 2 | 2 | 0 | 7 |
 | Tequila | 2 | 0.5 | 2 | 2 | 0 | 6.5 |
 | Projecx | 0 | 0 | 2 | 2 | 2 | 6 |
@@ -74,6 +74,11 @@ Team 50+ = 2, 10+ = 1. Years 10+ = 2, 5+ = 1.5, fewer = 1. "0" means not found o
 | OrientMCT | 1 | 2 | 2 | 0 | 2 | 7 |
 
 Lighthouse accessibility: Musemind 100, Shakuro 97, CodeFulcrum 95, Blue Beetle 93, Tequila 93, Blink22 89, Lumitech 88, Digital Gravity 86, Projecx 95, Digitance Pro 95, MMB Technology 90, OrientMCT 81.
+
+The same points are in `src/data/checks.json`, which the How We Rank page reads. Change both together.
+
+Correction, 24 December 2026: Blue Beetle's measured result went from 0 to 2. Its site quotes Biz Group's commercial
+director (20 hours a month saved, visitors doubled in a year) and gives AAID's first-week visitors (700). Total 7.4 to 7.9.
 
 ## Abu Dhabi notes
 
