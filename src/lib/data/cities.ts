@@ -4,7 +4,8 @@ import type { RawFaq, RawReadme } from "@/lib/listicle/types";
  * City pages at /categories/web-development/<slug>.
  *
  * To add a city, add an entry here and make sure agencies in
- * src/data/listicles.json use the same `location.city`. The page filters the
+ * src/data/listicles.json use the same `location.city`, or name the city in
+ * `office_cities` if they are headquartered elsewhere. The page filters the
  * UAE ranking to that city and numbers it from 1, so scores live in one place.
  * A city with no agencies gets no page.
  */
@@ -56,12 +57,13 @@ export const cities: City[] = [
     readme: {
       title: "Hiring a web development agency in Abu Dhabi",
       summary:
-        "Every agency on this page gives Abu Dhabi as its base on Clutch and on its own website. We left out firms that list a branch in the city on Clutch but do not mention it on their own site.",
+        "Four of the agencies on this page are based in Abu Dhabi. Musemind is headquartered in Dubai and lists an Abu Dhabi office on Clutch, so ask who would attend meetings in the city.",
       sections: [
         {
           heading: "What each agency is known for",
-          body: "The four are quite different, so start with the kind of work you need.",
+          body: "They are quite different, so start with the kind of work you need.",
           bullets: [
+            "Musemind designs and builds websites, including Shopify and Webflow stores",
             "Projecx builds software for government bodies and property companies, including Abu Dhabi’s real estate regulator",
             "Digitance Pro builds WordPress and Next.js websites, many of them for doctors and clinics",
             "MMB Technology covers websites, online stores and mobile apps",
@@ -70,20 +72,20 @@ export const cities: City[] = [
         },
         {
           heading: "Check references yourself",
-          body: "None of these agencies had a Clutch review when we checked in December 2026, and that lowers their results score. Ask each one for two clients you can call, and open the live sites it says it built.",
+          body: "The four agencies based in Abu Dhabi had no Clutch reviews when we checked in December 2026, and that lowers their results score. Ask each one for two clients you can call, and open the live sites it says it built.",
         },
       ],
     },
     faqs: [
       {
-        question: "Why do the Abu Dhabi agencies score lower than the Dubai ones?",
+        question: "Why do agencies based in Abu Dhabi score lower than the Dubai ones?",
         answer:
           "Mostly because of reviews. Two of the five results checks use the Clutch rating and review count, and an agency with no reviews gets no points for either. The scores measure public evidence, so a good agency with little published about it will still score low.",
       },
       {
         question: "Can a Dubai agency build a website for an Abu Dhabi company?",
         answer:
-          "Yes. The two cities are about 90 minutes apart by road, and most website projects run on video calls anyway. If you need regular meetings in person, or your organisation prefers suppliers licensed in Abu Dhabi, start with the agencies on this page.",
+          "Yes. The two cities are about 90 minutes apart by road, and most website projects run on video calls anyway. If you need regular meetings in person, or your organisation prefers suppliers licensed in Abu Dhabi, start with the four based in the city.",
       },
     ],
   },

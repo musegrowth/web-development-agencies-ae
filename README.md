@@ -7,7 +7,8 @@ Agencies are ranked by total score. The points behind every score are in `docs/s
 
 ## City pages
 
-City pages reuse the UAE ranking: they keep the agencies whose `location.city` matches and number them from 1.
+City pages reuse the UAE ranking: they keep the agencies whose `location.city` or `office_cities`
+matches and number them from 1.
 To add a city:
 
 1. Add its agencies to `src/data/listicles.json`, scored and ranked with the others.

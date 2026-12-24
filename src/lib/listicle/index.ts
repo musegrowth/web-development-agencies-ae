@@ -97,7 +97,15 @@ export function listiclePath(listicle: Listicle): string {
 }
 
 const inCity = (listicle: Listicle, city: City) =>
-  listicle.agencies.filter((agency) => agency.location.city === city.name);
+  listicle.agencies.filter(
+    (agency) => agency.location.city === city.name || agency.officeCities.includes(city.name),
+  );
+
+/** "based in Dubai", or "with a base or office in Abu Dhabi" when some are headquartered elsewhere. */
+const presence = (city: City, agencies: ListicleAgency[]) =>
+  agencies.every((agency) => agency.location.city === city.name)
+    ? `based in ${city.name}`
+    : `with a base or office in ${city.name}`;
 
 /** Every city page that has agencies to show. City pages exist for web development only. */
 export function cityPages(): { slug: string; city: City; count: number }[] {
@@ -129,7 +137,7 @@ function cityFaqs(city: City, agencies: ListicleAgency[]): Listicle["faqs"] {
   return [
     {
       question: `Which are the top web development agencies in ${city.name}?`,
-      answer: `${top} lead our ${rankingYear} list of ${agencies.length} agencies based in ${city.name}. The order comes from the average of four scores out of 10: design taste, process, results and team depth.`,
+      answer: `${top} lead our ${rankingYear} list of ${agencies.length} agencies ${presence(city, agencies)}. The order comes from the average of four scores out of 10: design taste, process, results and team depth.`,
     },
     ...(rates && minimums
       ? [
@@ -158,9 +166,9 @@ export function getCityListicle(slug: string, citySlug: string): Listicle | unde
     city: { slug: city.slug, name: city.name },
     heading,
     metaTitle: heading,
-    metaDescription: `Compare ${agencies.length} web development agencies based in ${city.name}, scored on design taste, process, results and team depth. See rates, team sizes and clients.`,
-    subheading: `${agencies.length} agencies based in ${city.name} that build websites, online stores and web apps, scored on design taste, process, results and team depth.`,
-    description: `Web development agencies based in ${city.name}.`,
+    metaDescription: `Compare ${agencies.length} web development agencies ${presence(city, agencies)}, scored on design taste, process, results and team depth. See rates, team sizes and clients.`,
+    subheading: `${agencies.length} agencies ${presence(city, agencies)} that build websites, online stores and web apps, scored on design taste, process, results and team depth.`,
+    description: `Web development agencies ${presence(city, agencies)}.`,
     readme: city.readme,
     faqs: cityFaqs(city, agencies),
     summarizePrompt: listicle.summarizePrompt.replace(

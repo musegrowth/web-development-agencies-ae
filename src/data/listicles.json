@@ -193,7 +193,8 @@
               ],
               "highlights": [
                 "Offices in Dubai, Riyadh, Berlin and Dhaka",
-                "Clients include Visa, Microsoft, Revolut and Tamara"
+                "Clients include Visa, Microsoft, Revolut and Tamara",
+                "Also lists an Abu Dhabi office on Clutch"
               ],
               "website_url": "",
               "linkedin_url": "",
@@ -205,7 +206,10 @@
                 "results": 8,
                 "team_depth": 9.5
               },
-              "pricing_model": "Fee agreed per proposal"
+              "pricing_model": "Fee agreed per proposal",
+              "office_cities": [
+                "Abu Dhabi"
+              ]
             },
             {
               "slug": "blink22",

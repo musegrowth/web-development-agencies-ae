@@ -77,8 +77,10 @@ Lighthouse accessibility: Musemind 100, Shakuro 97, CodeFulcrum 95, Blue Beetle 
 
 ## Abu Dhabi notes
 
-None of the four had a Clutch review in December 2026, so rating and reviews score 0.
-Listed because both Clutch and the agency's own site give Abu Dhabi as the base. Left out: Synergy Labs, CSSChopper,
+None of the four agencies based there had a Clutch review in December 2026, so rating and reviews score 0.
+Listed because both Clutch and the agency's own site give Abu Dhabi as the base.
+Musemind is also on the Abu Dhabi page, added on request: Clutch lists an Abu Dhabi location, its own site shows only Dubai.
+Its scores are the same as in the UAE ranking. Left out: Synergy Labs, CSSChopper,
 Augmex and Sonoma Infotech (their sites show no Abu Dhabi office), NatWeb Solutions (its listed site now belongs to an
 individual) and Techsaga (site did not load).
 MMB Technology names projects but not clients (1 point). Digitance Pro gives the city but no street address (1 point).

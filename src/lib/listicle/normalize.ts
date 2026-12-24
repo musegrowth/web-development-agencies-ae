@@ -206,6 +206,7 @@ function normalizeAgency(raw: RawAgency, index: number): ListicleAgency {
     minProject: raw.min_project,
     hourlyRate: raw.hourly_rate,
     pricingModel: raw.pricing_model?.trim() || undefined,
+    officeCities: (raw.office_cities ?? []).map((item) => item.trim()).filter(Boolean),
     rating: raw.rating,
     reviews: raw.reviews,
     ratingSource: raw.rating_source?.trim() || undefined,

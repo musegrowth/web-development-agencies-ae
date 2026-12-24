@@ -94,6 +94,7 @@ missing field hides its UI element rather than rendering an empty box.
 | `tagline` | string | Short line, currently used for search matching. |
 | `description` | string | The card paragraph. |
 | `location` | object or string | `{ city, state, state_code, country }`, or `"City, State"`. **`state` is what the Location filter groups on**: for non-US agencies put the region or country there. |
+| `office_cities` | string[] | Other UAE cities with an office, e.g. `["Abu Dhabi"]`. The agency also appears on those city pages; its card still shows `location`. |
 | `team_size` | string | Display range, e.g. `"50 - 249"`. |
 | `team_size_bucket` | enum | `boutique \| small \| medium \| large \| enterprise`. If omitted it is derived from the first number in `team_size` (`<10` boutique, `<50` small, `<250` medium, `<1000` large, else enterprise). |
 | `founded` | number | Shown as "Est. 2019". |

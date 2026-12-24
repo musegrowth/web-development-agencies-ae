@@ -57,6 +57,8 @@ export type RawAgency = {
   hourly_rate?: string;
   /** How the agency charges, e.g. "Project-based, monthly retainer". */
   pricing_model?: string;
+  /** Other UAE cities with an office. The agency also joins those city pages. */
+  office_cities?: string[];
   rating?: number;
   reviews?: number;
   /** Where the rating comes from, e.g. "Clutch". Shown as "50 reviews on Clutch". */
@@ -187,6 +189,7 @@ export type ListicleAgency = {
   minProject?: string;
   hourlyRate?: string;
   pricingModel?: string;
+  officeCities: string[];
   rating?: number;
   reviews?: number;
   ratingSource?: string;
