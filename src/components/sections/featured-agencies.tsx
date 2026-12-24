@@ -23,7 +23,7 @@ export function FeaturedAgencies() {
           <SectionHeading
             align="left"
             title="Featured agencies"
-            description="The six UAE web development agencies with the most client reviews on Clutch."
+            description="The six highest-scoring web development agencies in the directory, all based in Dubai."
           >
             <ul className="flex flex-wrap items-center gap-2.5">
               {trustSignals.map((signal) => {

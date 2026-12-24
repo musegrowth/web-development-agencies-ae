@@ -5,9 +5,9 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 /*
- * Ahrefs-style buttons: flat, bold, 4px corners. Gold `primary` is the one
+ * Ahrefs-style buttons: flat, bold, 4px corners. Red `primary` is the one
  * main action per view; `outline` is the secondary; `outline-light` and
- * `invert` sit on the green band.
+ * `invert` sit on the black band.
  */
 const buttonVariants = cva(
   "inline-flex max-w-full items-center justify-center gap-2 text-center rounded-sm border border-transparent font-display font-semibold transition-[background-color,border-color,color,translate] duration-150 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:stroke-[2.25] active:translate-y-px",

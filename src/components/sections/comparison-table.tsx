@@ -12,7 +12,7 @@ const RANKING_SLUG = "web-development";
 
 /** Score columns, in display order. Shown once at least one agency has a total score. */
 const scoreColumns: { key: keyof AgencyScores; label: string }[] = [
-  { key: "design", label: "Build quality" },
+  { key: "design", label: "Design taste" },
   { key: "process", label: "Process" },
   { key: "results", label: "Results" },
   { key: "team", label: "Team depth" },
@@ -61,7 +61,7 @@ export function ComparisonTable() {
             title={<span id="compare-heading">UAE web development agencies, compared</span>}
             description={
               scored
-                ? "Each agency is scored out of 10 on build quality, process, results and team depth. The total is the average of the four. Select an agency to open its full profile."
+                ? "Each agency is scored out of 10 on design taste, process, results and team depth. The total is the average of the four. Select an agency to open its full profile."
                 : "Ratings, rates and team sizes as shown on Clutch in December 2026, in US dollars. Select an agency to open its full profile."
             }
           />

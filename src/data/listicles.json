@@ -38,9 +38,9 @@
           "name": "Web Development",
           "flag": "featured",
           "meta_title": "Top Web Development Agencies in the UAE (2027)",
-          "meta_description": "Compare the top web development agencies in the UAE for 2027 by Clutch rating, reviews, hourly rate and minimum project. No paid placement.",
+          "meta_description": "Compare the top web development agencies in the UAE for 2027, scored on design taste, process, results and team depth. No paid placement.",
           "heading": "Top Web Development Agencies in the UAE in 2027",
-          "subheading": "Dubai-based agencies that build websites, online stores and web apps, with their Clutch ratings, rates and team sizes.",
+          "subheading": "Dubai-based agencies that build websites, online stores and web apps, scored on design taste, process, results and team depth.",
           "description": "Web development agencies plan, build and maintain websites and web applications. Every agency here lists Dubai as its base and web development as a service on Clutch.",
           "readme": {
             "title": "About web development agencies in the UAE",
@@ -92,57 +92,64 @@
             },
             {
               "question": "How are the agencies on this page ranked?",
-              "answer": "Our editors set the order, using Clutch review count as a guide. We have not published editorial scores for them yet. When we do, each agency will be scored out of 10 on build quality, process, results and team depth, and the order will follow the total."
+              "answer": "Each agency is scored out of 10 on four equally weighted pillars: design taste, process, results and team depth. The total is the average, and the highest total ranks first. Scores come from the agency’s own website and its Clutch profile, checked in December 2026. The full list of checks is on our How We Rank page."
             }
           ],
           "agencies": [
             {
-              "slug": "shakuro",
-              "agency_title": "Shakuro",
+              "slug": "lumitech",
+              "agency_title": "Lumitech",
               "rank": 1,
               "logo": {
-                "initials": "S",
-                "url": "/logos/shakuro.png"
+                "initials": "L",
+                "url": "/logos/lumitech.png"
               },
-              "tagline": "Web development and product design company",
-              "description": "Web development and design company founded in 2006. Web development is 40% of its work on Clutch, the largest share of any agency in this directory, with builds in Ruby on Rails, .NET, React, Python and Webflow. Clients include Google, Metro, Proko and CGMA.",
+              "tagline": "Custom software and web development company",
+              "description": "Dubai software company founded in 2022. Builds web platforms with Node.js, Next.js and React, and also modernises older systems. Clients shown on its site include Yas Holding, CoinDesk, Hilton Dubai Creek and CAA Canada.",
               "location": {
                 "city": "Dubai",
                 "state": "Dubai",
                 "country": "United Arab Emirates"
               },
               "team_size": "50 - 249",
-              "founded": 2006,
-              "min_project": "$5,000+",
+              "founded": 2022,
+              "min_project": "$10,000+",
               "hourly_rate": "$25 - $49/hr",
               "rating": 5.0,
-              "reviews": 63,
+              "reviews": 57,
               "rating_source": "Clutch",
               "badges": [],
               "services": [
                 "Web Development",
                 "Custom Software Development",
-                "Webflow Development",
-                "Web Design",
-                "UI/UX Design",
-                "Mobile App Development"
+                "Legacy Modernisation",
+                "Mobile App Development",
+                "Cloud & DevOps",
+                "AI Integration",
+                "UI/UX Design"
               ],
               "industries": [
-                "Education",
+                "Logistics",
                 "Healthcare",
+                "Real Estate",
                 "Ecommerce",
-                "Fintech",
-                "Real Estate"
+                "Government"
               ],
               "highlights": [
-                "40% of its Clutch service mix is web development",
-                "Clients include Google, Metro, Swyft, Proko and CGMA"
+                "Sells fixed-price packages with a defined scope",
+                "Clients include Yas Holding, CoinDesk and Hilton Dubai Creek"
               ],
               "website_url": "",
               "linkedin_url": "",
               "clutch_url": "",
               "designrush_url": "",
-              "scores": {}
+              "scores": {
+                "design_taste": 7.5,
+                "process": 10,
+                "results": 10,
+                "team_depth": 9
+              },
+              "pricing_model": "Fixed price"
             },
             {
               "slug": "musemind",
@@ -192,62 +199,17 @@
               "linkedin_url": "",
               "clutch_url": "",
               "designrush_url": "",
-              "scores": {}
-            },
-            {
-              "slug": "lumitech",
-              "agency_title": "Lumitech",
-              "rank": 3,
-              "logo": {
-                "initials": "L",
-                "url": "/logos/lumitech.png"
-              },
-              "tagline": "Custom software and web development company",
-              "description": "Dubai software company founded in 2022. Builds web platforms with Node.js, Next.js and React, and also modernises older systems. Clients shown on its site include Yas Holding, CoinDesk, Hilton Dubai Creek and CAA Canada.",
-              "location": {
-                "city": "Dubai",
-                "state": "Dubai",
-                "country": "United Arab Emirates"
-              },
-              "team_size": "50 - 249",
-              "founded": 2022,
-              "min_project": "$10,000+",
-              "hourly_rate": "$25 - $49/hr",
-              "rating": 5.0,
-              "reviews": 57,
-              "rating_source": "Clutch",
-              "badges": [],
-              "services": [
-                "Web Development",
-                "Custom Software Development",
-                "Legacy Modernisation",
-                "Mobile App Development",
-                "Cloud & DevOps",
-                "AI Integration",
-                "UI/UX Design"
-              ],
-              "industries": [
-                "Logistics",
-                "Healthcare",
-                "Real Estate",
-                "Ecommerce",
-                "Government"
-              ],
-              "highlights": [
-                "Sells fixed-price packages with a defined scope",
-                "Clients include Yas Holding, CoinDesk and Hilton Dubai Creek"
-              ],
-              "website_url": "",
-              "linkedin_url": "",
-              "clutch_url": "",
-              "designrush_url": "",
-              "scores": {},
-              "pricing_model": "Fixed price"
+              "scores": {
+                "design_taste": 8.5,
+                "process": 10,
+                "results": 8,
+                "team_depth": 9.5
+              }
             },
             {
               "slug": "blink22",
               "agency_title": "Blink22",
-              "rank": 4,
+              "rank": 3,
               "logo": {
                 "initials": "B",
                 "url": "/logos/blink22.png"
@@ -288,7 +250,65 @@
               "linkedin_url": "",
               "clutch_url": "",
               "designrush_url": "",
-              "scores": {}
+              "scores": {
+                "design_taste": 7.0,
+                "process": 10,
+                "results": 7.5,
+                "team_depth": 10
+              }
+            },
+            {
+              "slug": "shakuro",
+              "agency_title": "Shakuro",
+              "rank": 4,
+              "logo": {
+                "initials": "S",
+                "url": "/logos/shakuro.png"
+              },
+              "tagline": "Web development and product design company",
+              "description": "Web development and design company founded in 2006. Web development is 40% of its work on Clutch, the largest share of any agency in this directory, with builds in Ruby on Rails, .NET, React, Python and Webflow. Clients include Google, Metro, Proko and CGMA.",
+              "location": {
+                "city": "Dubai",
+                "state": "Dubai",
+                "country": "United Arab Emirates"
+              },
+              "team_size": "50 - 249",
+              "founded": 2006,
+              "min_project": "$5,000+",
+              "hourly_rate": "$25 - $49/hr",
+              "rating": 5.0,
+              "reviews": 63,
+              "rating_source": "Clutch",
+              "badges": [],
+              "services": [
+                "Web Development",
+                "Custom Software Development",
+                "Webflow Development",
+                "Web Design",
+                "UI/UX Design",
+                "Mobile App Development"
+              ],
+              "industries": [
+                "Education",
+                "Healthcare",
+                "Ecommerce",
+                "Fintech",
+                "Real Estate"
+              ],
+              "highlights": [
+                "40% of its Clutch service mix is web development",
+                "Clients include Google, Metro, Swyft, Proko and CGMA"
+              ],
+              "website_url": "",
+              "linkedin_url": "",
+              "clutch_url": "",
+              "designrush_url": "",
+              "scores": {
+                "design_taste": 9.0,
+                "process": 7,
+                "results": 10,
+                "team_depth": 8
+              }
             },
             {
               "slug": "codefulcrum",
@@ -335,13 +355,71 @@
               "linkedin_url": "",
               "clutch_url": "",
               "designrush_url": "",
-              "scores": {},
+              "scores": {
+                "design_taste": 7.0,
+                "process": 5,
+                "results": 9,
+                "team_depth": 9.5
+              },
               "pricing_model": "Fixed, T&M or staff augmentation"
+            },
+            {
+              "slug": "blue-beetle",
+              "agency_title": "Blue Beetle",
+              "rank": 6,
+              "logo": {
+                "initials": "BB",
+                "url": "/logos/blue-beetle.png"
+              },
+              "tagline": "Website design and build agency",
+              "description": "Dubai agency founded in 2004 that builds most of its websites on Webflow, with WordPress or Strapi where a project needs them. The team works remotely. Clients include Select Group, Rove Hotels, Shaza Hotels and Ali & Sons.",
+              "location": {
+                "city": "Dubai",
+                "state": "Dubai",
+                "country": "United Arab Emirates"
+              },
+              "team_size": "10 - 49",
+              "founded": 2004,
+              "min_project": "$10,000+",
+              "hourly_rate": "$100 - $149/hr",
+              "rating": 4.9,
+              "reviews": 11,
+              "rating_source": "Clutch",
+              "badges": [],
+              "services": [
+                "Web Development",
+                "Web Design",
+                "Webflow Development",
+                "Web App Development",
+                "SEO",
+                "UI/UX Design"
+              ],
+              "industries": [
+                "Hospitality",
+                "Real Estate",
+                "Business Services",
+                "Consumer"
+              ],
+              "highlights": [
+                "Publishes its prices: most websites cost AED 60,000 to AED 150,000",
+                "Clients include Select Group, Rove Hotels and Shaza Hotels"
+              ],
+              "website_url": "",
+              "linkedin_url": "",
+              "clutch_url": "",
+              "designrush_url": "",
+              "scores": {
+                "design_taste": 7.5,
+                "process": 8,
+                "results": 7,
+                "team_depth": 7
+              },
+              "pricing_model": "Fee agreed per proposal"
             },
             {
               "slug": "digital-gravity",
               "agency_title": "Digital Gravity",
-              "rank": 6,
+              "rank": 7,
               "logo": {
                 "initials": "DG",
                 "gradient": "from-emerald-700 to-teal-900"
@@ -385,55 +463,12 @@
               "linkedin_url": "",
               "clutch_url": "",
               "designrush_url": "",
-              "scores": {}
-            },
-            {
-              "slug": "blue-beetle",
-              "agency_title": "Blue Beetle",
-              "rank": 7,
-              "logo": {
-                "initials": "BB",
-                "url": "/logos/blue-beetle.png"
-              },
-              "tagline": "Website design and build agency",
-              "description": "Dubai agency founded in 2004 that builds most of its websites on Webflow, with WordPress or Strapi where a project needs them. The team works remotely. Clients include Select Group, Rove Hotels, Shaza Hotels and Ali & Sons.",
-              "location": {
-                "city": "Dubai",
-                "state": "Dubai",
-                "country": "United Arab Emirates"
-              },
-              "team_size": "10 - 49",
-              "founded": 2004,
-              "min_project": "$10,000+",
-              "hourly_rate": "$100 - $149/hr",
-              "rating": 4.9,
-              "reviews": 11,
-              "rating_source": "Clutch",
-              "badges": [],
-              "services": [
-                "Web Development",
-                "Web Design",
-                "Webflow Development",
-                "Web App Development",
-                "SEO",
-                "UI/UX Design"
-              ],
-              "industries": [
-                "Hospitality",
-                "Real Estate",
-                "Business Services",
-                "Consumer"
-              ],
-              "highlights": [
-                "Publishes its prices: most websites cost AED 60,000 to AED 150,000",
-                "Clients include Select Group, Rove Hotels and Shaza Hotels"
-              ],
-              "website_url": "",
-              "linkedin_url": "",
-              "clutch_url": "",
-              "designrush_url": "",
-              "scores": {},
-              "pricing_model": "Fee agreed per proposal"
+              "scores": {
+                "design_taste": 5.5,
+                "process": 8,
+                "results": 7,
+                "team_depth": 7
+              }
             },
             {
               "slug": "tequila",
@@ -481,7 +516,12 @@
               "linkedin_url": "",
               "clutch_url": "",
               "designrush_url": "",
-              "scores": {},
+              "scores": {
+                "design_taste": 6.5,
+                "process": 4,
+                "results": 6.5,
+                "team_depth": 6.5
+              },
               "pricing_model": "Fixed packages or custom quote"
             }
           ]

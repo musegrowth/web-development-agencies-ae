@@ -13,7 +13,7 @@ export function Steps() {
           <SectionHeading
             align="left"
             title="How to shortlist an agency here"
-            description="Pick a service, compare the facts, then contact the agencies yourself. Nobody pays to appear on a list."
+            description="Pick a service, compare the scores, then contact the agencies yourself. Nobody pays to appear on a list."
           />
         </div>
 

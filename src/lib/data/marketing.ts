@@ -20,11 +20,11 @@ export const steps: Step[] = [
   },
   {
     number: "02",
-    title: "Compare the facts",
+    title: "Compare the scores",
     description:
-      "See each agency’s Clutch rating, number of reviews, hourly rate and minimum project side by side.",
+      "See each agency’s score for design taste, process, results and team depth, then open its profile for rates and team size.",
     icon: ClipboardCheck,
-    detail: ["Ratings and pricing taken from Clutch", "Clients taken from Clutch and agency sites"],
+    detail: ["Four scores out of 10, plus a total", "Clutch ratings on every profile"],
   },
   {
     number: "03",
@@ -110,7 +110,7 @@ export const faqs = [
   {
     question: `How do you rank web development agencies in the UAE in ${rankingYear}?`,
     answer:
-      "Our editors set the current order, using the number of client reviews on Clutch as a guide. It is not a strict count, so an agency can sit above one with more reviews. To be listed, an agency must show Dubai or another emirate as its base and offer web development as a service. We have also published a scoring method with four pillars: build quality, process, results and team depth. No agency has been scored on it yet, and the site will say so until that changes.",
+      "Each agency gets a score out of 10 on four equally weighted pillars. Design taste is a review of the agency’s own website on desktop and mobile, plus an automated accessibility test. Process looks at whether it explains how it plans, tests, hands over and supports a build. Results covers its Clutch rating, review volume, named clients and measured outcomes. Team depth covers size, years in business, in-house disciplines, named leaders and its UAE address. The total is the average, and the highest total ranks first.",
   },
   {
     question: "How much does a web development agency in Dubai cost?",
@@ -149,6 +149,6 @@ export const faqs = [
   {
     question: "How is this different from Clutch?",
     answer:
-      "Clutch covers thousands of companies worldwide, includes firms that only serve the UAE from abroad and sells sponsored positions. We list only agencies based in the UAE, put their key facts in one table and sell nothing. The ratings and review counts are Clutch’s, so open the agency’s Clutch page to read the reviews themselves.",
+      "Clutch covers thousands of companies worldwide, includes firms that only serve the UAE from abroad and sells sponsored positions. We list only agencies based in the UAE, score each one on four pillars and sell nothing. Clutch’s rating and review count are part of the results score, so open the agency’s Clutch page to read the reviews themselves.",
   },
 ];

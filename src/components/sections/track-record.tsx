@@ -13,13 +13,13 @@ const RANKING_SLUG = "web-development";
 
 /**
  * One colour per measure, in fixed order. The
- * gold is under 3:1 on white, so the exact figures are also given in the hover panel and in the table under the chart.
+ * grey is under 3:1 on white, so the exact figures are also given in the hover panel and in the table under the chart.
  */
 const series: ChartSeries[] = [
-  { key: "rating", label: "Clutch rating", color: "#0b4f43" },
-  { key: "reviews", label: "Clutch reviews", color: "#5b9fb8" },
-  { key: "team", label: "Team size", color: "#d4a03a" },
-  { key: "years", label: "Years in business", color: "#a4483a" },
+  { key: "rating", label: "Clutch rating", color: "#00843d" },
+  { key: "reviews", label: "Clutch reviews", color: "#000000" },
+  { key: "team", label: "Team size", color: "#c8102e" },
+  { key: "years", label: "Years in business", color: "#9a9a9a" },
 ];
 
 /** "50 - 249" → 50, "120+" → 120: the lowest headcount the agency lists. */

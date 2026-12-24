@@ -2,7 +2,7 @@ import {
   BadgeCheck,
   ClipboardList,
   FileSearch,
-  Code2,
+  Palette,
   RefreshCw,
   Scale,
   ShieldCheck,
@@ -20,7 +20,7 @@ import {
 /*
  * Everything the How We Rank page says about the ranking method. The four
  * pillars match the `scores` fields in src/data/listicles.json one to one:
- * build_quality, process, results, team_depth.
+ * design_taste, process, results, team_depth.
  */
 
 /** When the method page was last revised (YYYY-MM-DD). Shown on the page and used in the sitemap. */
@@ -44,108 +44,98 @@ export type Pillar = {
 export const pillars: Pillar[] = [
   {
     key: "design",
-    name: "Build quality",
-    icon: Code2,
-    question: "Do the agency’s live websites load fast and work for everyone who uses them?",
+    name: "Design taste",
+    icon: Palette,
+    question: "Is the agency’s own website well designed and usable by everyone?",
     summary:
-      "We test live client websites, not screenshots. Anyone can repeat the same checks with free tools.",
+      "An agency’s own site is the one project where nobody else can be blamed for the result. We review it on desktop and mobile.",
     checks: [
-      "Core Web Vitals on live client sites",
-      "Layout and forms on a phone",
-      "Arabic pages properly mirrored, where the site is bilingual",
-      "Accessibility basics: contrast, keyboard use, labels",
-      "HTTPS, working redirects and indexable pages",
+      "Clear layout, hierarchy and typography",
+      "Consistent styling from section to section",
+      "A mobile layout that reads well, with no overlaps",
+      "Original work, not a familiar template",
+      "Lighthouse accessibility score: 95 or more earns full points",
     ],
-    evidence: ["Live client websites", "PageSpeed Insights", "Public code repositories", "App store listings", "Awwwards"],
-    excluded: ["Concept work and unsolicited redesigns", "Websites that are no longer live"],
+    evidence: ["The agency’s website, desktop", "The agency’s website, mobile", "Google Lighthouse"],
+    excluded: ["Concept work and unsolicited redesigns", "Design awards the agency paid to enter"],
   },
   {
     key: "process",
     name: "Process",
     icon: Workflow,
-    question: "Can the agency show how it plans, tests and hands over a build?",
+    question: "Does the agency explain how it plans, tests and hands over a build?",
     summary:
-      "We score what case studies, proposals and references show, not what a process diagram promises.",
+      "We score what the agency publishes. A full explanation earns 2 points, a passing mention 1, and nothing found 0.",
     checks: [
-      "A stated problem, scope and platform choice",
-      "Reasons given for the main technical decisions",
-      "Testing across browsers and devices before launch",
-      "Handover: code repository, admin access and training",
-      "Support terms after launch",
+      "Named project stages",
+      "Discovery or requirements work at the start",
+      "Testing before launch",
+      "Handover: code ownership, documentation or training",
+      "Support after launch",
     ],
-    evidence: ["Case studies that show the process", "Published method pages", "Client reference calls"],
-    excluded: [
-      "Generic process diagrams with no project behind them",
-      "Testing the agency cannot name or describe",
-    ],
+    evidence: ["Service pages", "Process pages", "About pages"],
+    excluded: ["Process diagrams with no explanation", "Promises made only in a sales call"],
   },
   {
     key: "results",
     name: "Results",
     icon: TrendingUp,
-    question: "Is there independent proof that the work worked for clients?",
+    question: "Is there public proof that clients were happy and the work paid off?",
     summary:
-      "The strongest signal is evidence someone other than the agency published. Third-party ratings and measured outcomes carry the most weight.",
+      "Client reviews on an independent platform come first, then named clients and results the agency can put a number on.",
     checks: [
-      "Rating and review volume on Clutch and similar platforms",
-      "Case studies with measured outcomes",
-      "Named clients that can be confirmed",
-      "Awards and press from independent publications",
-      "Two client references confirmed by phone",
+      "Clutch rating: 4.9 or more earns full points",
+      "Clutch reviews: 50 or more earns full points",
+      "At least four named clients",
+      "Projects or case studies published on its site",
+      "At least one measured client result",
     ],
-    evidence: ["Clutch", "Client references", "Named case studies", "Awards juries", "Independent press"],
-    excluded: [
-      "Logo walls with no case study behind them",
-      "Anonymous testimonials",
-      "Awards that are paid for or entered without a jury",
-    ],
+    evidence: ["Clutch", "Case studies", "Client lists"],
+    excluded: ["Anonymous testimonials", "Figures about the agency itself, such as client retention"],
   },
   {
     key: "team",
     name: "Team depth",
     icon: Users,
-    question: "Can the team staff a project well, from kickoff to launch?",
+    question: "Is there an established team behind the website, and can you find it in the UAE?",
     summary:
-      "We check that the people who pitch are the people who deliver, and that the team covers every discipline a project needs.",
+      "Size and age show whether an agency can absorb a problem. Named people and an address show who you would be dealing with.",
     checks: [
-      "Senior developers named, with their roles",
-      "Disciplines in house: front end, back end, QA, design",
-      "Team size confirmed against LinkedIn",
-      "Years of continuous trading",
-      "Where the developers work, and how much is subcontracted",
+      "Team size: 50 or more earns full points",
+      "Years in business: 10 or more earns full points",
+      "Design, development and testing all covered",
+      "Leaders named on the agency’s site",
+      "A UAE office address on the agency’s site",
     ],
-    evidence: ["LinkedIn", "The agency’s team page", "UAE trade licence", "Reference calls"],
-    excluded: [
-      "Headcount that LinkedIn does not support",
-      "Freelancer networks presented as staff",
-    ],
+    evidence: ["Clutch", "About pages", "Contact pages"],
+    excluded: ["Freelancer networks presented as staff", "Team photos with no names"],
   },
 ];
 
 /** From first look to published ranking. The section keeps the #verification anchor used in the footer. */
 export const process: { title: string; description: string; icon: LucideIcon }[] = [
   {
-    title: "Research",
+    title: "Find",
     description:
-      "An agency enters review when it applies or when our editors find it through public sources such as Clutch, LinkedIn and web award sites.",
+      "An agency applies, or we find it on a public source such as Clutch. Its Clutch profile must show a base in the UAE and web development as a service.",
     icon: FileSearch,
   },
   {
-    title: "Verify",
+    title: "Check",
     description:
-      "The trade licence, named clients and who built each website are checked against primary sources. At least two client references are contacted directly.",
+      "We open its Clutch profile and its website, on desktop and mobile, and note what we find for each of the twenty checks.",
     icon: ShieldCheck,
   },
   {
     title: "Score",
     description:
-      "Each pillar is scored out of 10 from yes or no checks and small tiers, so two editors looking at the same evidence reach the same number.",
+      "Each check earns 0 to 2 points, in steps of a half. Most are facts or tiers. Four of the design checks are a matter of judgement.",
     icon: ClipboardList,
   },
   {
-    title: "Publish and recheck",
+    title: "Publish and re-check",
     description:
-      "The agency is placed in each service list it qualifies for. Scores are recalculated monthly, and every scored agency is re-verified every 90 days.",
+      "The highest total ranks first. We check every agency again every 90 days, and sooner if someone sends us a correction.",
     icon: RefreshCw,
   },
 ];
@@ -181,11 +171,11 @@ export const specialisms: { name: string; icon: LucideIcon; focus: string }[] = 
 
 /** What a total score means. Bands describe how strong the evidence is. */
 export const scoreBands: { range: string; label: string; meaning: string }[] = [
-  { range: "9.0 to 10", label: "Exceptional", meaning: "Strong, verified evidence on every pillar." },
+  { range: "9.0 to 10", label: "Exceptional", meaning: "Strong evidence on every pillar." },
   { range: "8.0 to 8.9", label: "Excellent", meaning: "Strong on most pillars, with no weak one." },
   { range: "7.0 to 7.9", label: "Strong", meaning: "Proven work, with gaps in one or two pillars." },
   { range: "6.0 to 6.9", label: "Solid", meaning: "Good work, but thinner evidence than the bands above it." },
-  { range: "Below 6.0", label: "Not ranked", meaning: "Not enough verified evidence to publish yet." },
+  { range: "Below 6.0", label: "Limited", meaning: "Little public evidence on one or more pillars." },
 ];
 
 export const commitments: { title: string; description: string; icon: LucideIcon }[] = [
@@ -223,7 +213,7 @@ export const methodologyFaqs = [
   {
     question: "How does an agency get included?",
     answer:
-      "Agencies can apply through the List your agency page, and our editors also research agencies from public sources. Either way, the agency passes the same checks before it is scored.",
+      "Agencies can apply through the List your agency page, and our editors also research agencies from public sources. Either way, it goes through the same twenty checks.",
   },
   {
     question: "An agency’s details look wrong. What can I do?",
@@ -238,11 +228,11 @@ export const methodologyFaqs = [
   {
     question: "Does a high score mean an agency is right for my project?",
     answer:
-      "No. A score measures how strong an agency’s evidence is, not fit. Working style, price and availability vary from project to project and cannot be checked the same way for every agency, so we leave them out rather than guess.",
+      "No. A score measures how strong an agency’s public evidence is, not fit. Working style, price and availability vary from project to project and cannot be checked the same way for every agency, so we leave them out rather than guess.",
   },
   {
     question: "How often do rankings change?",
     answer:
-      "Our editors review the current order when we refresh the Clutch review counts. Once scores are published, they are recalculated monthly and each scored agency is re-verified every 90 days. An agency that fails re-verification is flagged, then removed if the issue is not fixed within 30 days.",
+      "We check every agency again every 90 days, so positions can move when a website, a Clutch rating or a review count changes. The current scores date from December 2026.",
   },
 ];

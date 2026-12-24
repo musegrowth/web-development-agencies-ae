@@ -135,7 +135,7 @@ export type ListicleFile = {
 /* -------------------------------------------------------------------------- */
 
 export type RawScores = {
-  build_quality?: number;
+  design_taste?: number;
   process?: number;
   results?: number;
   team_depth?: number;

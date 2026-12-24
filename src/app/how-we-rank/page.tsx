@@ -22,15 +22,15 @@ import { Container } from "@/components/ui/container";
 export const metadata = pageMetadata({
   title: "How We Rank Web Development Agencies",
   description:
-    "How UAE web development agencies are ordered today, the four-pillar scoring method we will apply next, the evidence we accept, and how to request a correction.",
+    "How we score UAE web development agencies: four pillars, twenty checks, the evidence behind them, what each score means, and how to request a correction.",
   path: "/how-we-rank",
 });
 
 const toc = [
-  { id: "pillars", label: "What we score every agency on", hint: "Build quality, process, results and team depth" },
+  { id: "pillars", label: "What we score every agency on", hint: "Design taste, process, results and team depth" },
   { id: "excluded", label: "What doesn’t count toward a score", hint: "Evidence we ignore on every pillar" },
   { id: "verification", label: "How we check an agency before scoring it", hint: "The four steps every agency goes through" },
-  { id: "specialisms", label: "What we look for in each service", hint: "Websites, Arabic, stores, web apps and maintenance" },
+  { id: "specialisms", label: "What to look for in each service", hint: "Websites, Arabic, stores, web apps and maintenance" },
   { id: "scores", label: "What each score means", hint: "Score bands, rounding and how ties are broken" },
   { id: "independence", label: "Why rankings can’t be bought", hint: "Free listings, no paid placements, connections disclosed" },
 ];
@@ -324,7 +324,7 @@ function ScoreRuler({ example }: { example: number }) {
 
       <figcaption className="mt-10 border-t border-border pt-6 text-base leading-relaxed">
         <span className="text-foreground">When two agencies tie, the higher Results score ranks first.</span>
-        <span className="text-muted-foreground"> If that is also level, Build quality decides.</span>
+        <span className="text-muted-foreground"> If that is also level, Design taste decides.</span>
       </figcaption>
     </figure>
   );
@@ -376,8 +376,8 @@ export default function HowWeRankPage() {
 
           <Lead
             className="mt-6 max-w-3xl"
-            lead="Today, our editors set the order, using Clutch review count as a guide. No agency has an editorial score yet."
-            rest="This page sets out the scoring method that will replace that order: four equal pillars, the same for every agency. Listing is free and no position can be bought."
+            lead="Every agency is scored on four equal pillars, using evidence anyone can open and check."
+            rest="The highest total ranks first. The same checks apply to every agency, listing is free, and no position can be bought."
           />
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
             <Button asChild size="lg">
@@ -432,7 +432,7 @@ export default function HowWeRankPage() {
         figureLabel="Pillars in every agency’s score, weighted equally"
         title="What we score every agency on"
         lead="Each pillar asks one question about an agency, and we answer it only from evidence we can check."
-        rest="Each is scored out of 10 and carries equal weight, so the total is the average of the four."
+        rest="Each has five checks worth up to 2 points, so it is scored out of 10 and carries equal weight, so the total is the average of the four."
         aside={<Rubric total={totalPoints} />}
       >
         {pillars.map((pillar) => (
@@ -445,7 +445,7 @@ export default function HowWeRankPage() {
               <div className="bg-background p-6 sm:p-7">
                 <PanelHeading
                   title="What we check"
-                  hint="Each check is a yes or no, or a small tier."
+                  hint="Each check is worth up to 2 points."
                   count={`${pillar.checks.length} checks`}
                 />
                 <Checklist items={pillar.checks} tone="yes" />
@@ -493,10 +493,10 @@ export default function HowWeRankPage() {
       <Chapter
         id="verification"
         figure="90"
-        figureLabel="Days between re-verifications of every scored agency"
+        figureLabel="Days between re-checks of every scored agency"
         title="How we check an agency before scoring it"
-        lead="Every agency passes four steps before we publish a score for it."
-        rest="The agencies listed now have been checked against their Clutch profile and, where we could open it, their own website. They have not been through all four steps."
+        lead="Every agency goes through the same four steps."
+        rest="We use public evidence only. We have not phoned clients or tested each agency’s code, so treat a score as a starting point."
       >
         <ol className="grid grid-cols-1 gap-x-8 gap-y-10 border-t border-border pt-10 sm:grid-cols-2 lg:grid-cols-4">
           {process.map((step, index) => (
@@ -513,10 +513,10 @@ export default function HowWeRankPage() {
       <Chapter
         id="specialisms"
         figure={String(specialisms.length)}
-        figureLabel="Services, each with its own evidence focus"
-        title="What we look for in each service"
+        figureLabel="Services, each with its own points to check"
+        title="What to look for in each service"
         lead="The four pillars and their weights never change."
-        rest="What changes is the evidence that matters most inside them, because a Shopify store and a custom web app are proven in different ways."
+        rest="These are the extra things to look at yourself, because a Shopify store and a custom web app are proven in different ways."
       >
         {specialisms.map((item) => (
           <Row key={item.name} name={item.name}>

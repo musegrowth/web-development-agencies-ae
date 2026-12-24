@@ -6,8 +6,9 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 export const alt = `${siteConfig.name}: ${siteConfig.tagline}`;
 
-const GREEN = "#07382F";
-const GOLD = "#D4A03A";
+const BLACK = "#000000";
+const RED = "#C8102E";
+const GREEN = "#00843D";
 
 /** Share image for LinkedIn, X, Slack and the rest: brand mark, headline, domain. */
 export default function OpengraphImage() {
@@ -21,7 +22,7 @@ export default function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "72px 80px",
-          background: GREEN,
+          background: BLACK,
           color: "#FFFFFF",
         }}
       >
@@ -38,14 +39,14 @@ export default function OpengraphImage() {
             }}
           >
             <svg width="50" height="50" viewBox="0 0 32 32">
-              <rect x="7" y="7" width="18" height="18" fill={GOLD} />
-              <rect x="7" y="7" width="18" height="18" fill={GOLD} transform="rotate(45 16 16)" />
-              <circle cx="16" cy="16" r="4.5" fill={GREEN} />
+              <rect x="7" y="7" width="18" height="18" fill={GREEN} />
+              <rect x="7" y="7" width="18" height="18" fill={GREEN} transform="rotate(45 16 16)" />
+              <circle cx="16" cy="16" r="4.5" fill={RED} />
             </svg>
           </div>
           <div style={{ display: "flex", fontSize: 34, fontWeight: 700 }}>
             {siteConfig.name}
-            <span style={{ color: GOLD }}>.</span>
+            <span style={{ color: RED }}>.</span>
           </div>
         </div>
 
@@ -63,9 +64,9 @@ export default function OpengraphImage() {
           >
             Top web development agencies in the UAE
           </div>
-          <div style={{ width: 220, height: 10, borderRadius: 5, background: GOLD, marginTop: 28 }} />
+          <div style={{ width: 220, height: 10, borderRadius: 5, background: RED, marginTop: 28 }} />
           <div style={{ display: "flex", fontSize: 30, marginTop: 32, color: "rgba(255,255,255,0.88)" }}>
-            Compared on Clutch reviews, hourly rates and minimum project.
+            Scored on design taste, process, results and team depth.
           </div>
         </div>
 

@@ -14,13 +14,13 @@ export default function AppleIcon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#0B4F43",
+          background: "#00843D",
         }}
       >
         <svg width="150" height="150" viewBox="0 0 32 32">
-          <rect x="8.5" y="8.5" width="15" height="15" fill="#D4A03A" />
-          <rect x="8.5" y="8.5" width="15" height="15" fill="#D4A03A" transform="rotate(45 16 16)" />
-          <circle cx="16" cy="16" r="4" fill="#0B4F43" />
+          <rect x="8.5" y="8.5" width="15" height="15" fill="#FFFFFF" />
+          <rect x="8.5" y="8.5" width="15" height="15" fill="#FFFFFF" transform="rotate(45 16 16)" />
+          <circle cx="16" cy="16" r="4" fill="#C8102E" />
         </svg>
       </div>
     ),

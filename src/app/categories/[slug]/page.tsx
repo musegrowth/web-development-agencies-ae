@@ -246,7 +246,7 @@ export default async function CategoryPage({ params }: PageProps) {
 
       <CTA
         title={`Compare ${listicle.name} partners on evidence`}
-        description="See every listed agency with its rates and reviews, or read how the order is decided."
+        description="See every listed agency with its rates and reviews, or read how the scores work."
         primary={{ label: "Browse all agencies", href: "/agencies" }}
         secondary={{ label: "How we rank", href: "/how-we-rank" }}
       />

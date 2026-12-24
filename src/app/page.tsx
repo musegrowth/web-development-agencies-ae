@@ -13,7 +13,7 @@ import { FAQ } from "@/components/sections/faq";
 
 export const metadata = pageMetadata({
   title: `Top Web Development Agencies in the UAE (${rankingYear})`,
-  description: `Compare the top web development agencies in Dubai and the UAE for ${rankingYear} by Clutch rating, reviews, hourly rate and minimum project. No paid placement.`,
+  description: `Compare the top web development agencies in Dubai and the UAE for ${rankingYear} scored on design taste, process, results and team depth. No paid placement.`,
   path: "/",
   absoluteTitle: true,
 });
@@ -28,7 +28,7 @@ export default function HomePage() {
   const ranked = getFeaturedListicleAgencies(Number.MAX_SAFE_INTEGER);
   const top = ranked.slice(0, 5).map((agency) => {
     const city = agency.location.city || agency.location.country;
-    const detail = [city, agency.reviews ? `${agency.reviews} reviews` : ""].filter(Boolean).join(", ");
+    const detail = [city, agency.scores.total !== undefined ? `${agency.scores.total.toFixed(1)}/10` : ""].filter(Boolean).join(", ");
     return detail ? `${agency.name} (${detail})` : agency.name;
   });
 
@@ -38,7 +38,7 @@ export default function HomePage() {
       ? [
           {
             question: `Which are the top web development agencies in the UAE in ${rankingYear}?`,
-            answer: `The first five on our list are ${listNames(top)}. The comparison table on this page shows all ${ranked.length} agencies with their rating, reviews, hourly rate, minimum project and team size. Our editors set the order, using Clutch review count as a guide, and no agency has been scored yet, so check that an agency has built something like your project.`,
+            answer: `Our ${rankingYear} ranking is led by ${listNames(top)}. Each total is the average of four scores out of 10: design taste, process, results and team depth. The comparison table on this page shows every score for all ${ranked.length} agencies. The scores measure published evidence, so also check that an agency has built something like your project.`,
           },
         ]
       : []),

@@ -77,10 +77,10 @@ const FALLBACK_GRADIENTS = [
   // 600→800 stops: white initials stay at or above 4.5:1 across the gradient.
   "from-emerald-700 to-teal-900",
   "from-teal-700 to-emerald-900",
-  "from-amber-700 to-yellow-900",
-  "from-cyan-700 to-teal-900",
-  "from-stone-600 to-amber-900",
-  "from-emerald-800 to-stone-900",
+  "from-red-700 to-red-900",
+  "from-neutral-700 to-black",
+  "from-green-700 to-neutral-900",
+  "from-red-800 to-neutral-900",
 ];
 
 /* -------------------------------------------------------------------------- */
@@ -360,7 +360,7 @@ function score(value: unknown): number | undefined {
 }
 
 function normalizeScores(raw: RawScores | undefined): AgencyScores {
-  const design = score(raw?.build_quality);
+  const design = score(raw?.design_taste);
   const process = score(raw?.process);
   const results = score(raw?.results);
   const team = score(raw?.team_depth);

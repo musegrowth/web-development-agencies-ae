@@ -65,9 +65,9 @@ export function Hero() {
             variants={item}
             className="mt-7 max-w-2xl text-pretty text-base leading-relaxed text-white/90 sm:text-lg"
           >
-            Compare Dubai-based agencies on Clutch rating, client reviews, hourly
-            rate and minimum project. The order is set by our editors, with no
-            paid positions.
+            Every agency here is scored on the same four pillars: design taste,
+            process, results and team depth. Use the scores to shortlist the
+            Dubai-based teams that fit your project.
           </motion.p>
         </motion.div>
       </Container>

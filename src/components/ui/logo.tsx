@@ -21,10 +21,10 @@ export function Logo({
     >
       <span className="relative grid size-7 place-items-center rounded-[0.55rem] bg-primary text-primary-foreground transition-transform duration-300 group-hover:-rotate-6">
         {/* Khatam: the eight-point star of Islamic geometry. */}
-        <svg aria-hidden viewBox="0 0 32 32" className="size-6 text-cta" fill="currentColor">
+        <svg aria-hidden viewBox="0 0 32 32" className="size-6 text-white" fill="currentColor">
           <rect x="7.5" y="7.5" width="17" height="17" />
           <rect x="7.5" y="7.5" width="17" height="17" transform="rotate(45 16 16)" />
-          <circle cx="16" cy="16" r="4.5" className="text-primary" />
+          <circle cx="16" cy="16" r="4.5" className="text-cta" />
         </svg>
       </span>
       <span className="leading-tight">

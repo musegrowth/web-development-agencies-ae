@@ -2,7 +2,7 @@ export const siteConfig = {
   name: "Web Development Agencies AE",
   tagline: "Find the Top Web Development Agencies in the UAE",
   description:
-    "A directory of web development agencies based in the UAE, compared on Clutch reviews, hourly rates and minimum project size.",
+    "A directory of web development agencies based in the UAE, scored on design taste, process, results and team depth.",
   url: "https://www.webdevelopmentagencies.ae",
   email: "contact@webdevelopmentagencies.ae",
 } as const;

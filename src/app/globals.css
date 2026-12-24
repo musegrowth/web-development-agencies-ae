@@ -8,60 +8,61 @@
   color-scheme: light;
 
   --background: oklch(1 0 0);
-  --foreground: #1a1a16;
+  --foreground: #000000;
 
-  --surface: #faf6ee;
-  --surface-2: #f3ecdf;
+  --surface: #f7f7f7;
+  --surface-2: #efefef;
   --elevated: oklch(1 0 0);
 
-  --muted: #f4eee3;
-  --muted-foreground: #66604f;
+  --muted: #f2f2f2;
+  --muted-foreground: #5c5c5c;
 
-  --border: #e7decd;
-  --border-strong: #d3c6ad;
+  --border: #e3e3e3;
+  --border-strong: #cccccc;
   /* Form-control boundary: 3:1 against background and surface (WCAG 1.4.11). */
-  --input: #8b8270;
+  --input: #858585;
 
-  /* Brand palette: Gulf palm green #0B4F43 carries the brand, desert gold
-     #D4A03A is reserved for the main call to action and takes dark text. */
-  --primary: #0b4f43;
+  /* UAE flag palette: green #00843D carries the brand, red #C8102E is
+     reserved for the main call to action, black fills the large bands.
+     White text is 4.8:1 on the green and 5.9:1 on the red. */
+  --primary: #00843d;
   --primary-foreground: #ffffff;
 
-  --cta: #d4a03a;
-  --cta-hover: #c48f28;
-  --cta-foreground: #1f1606;
-  /* Gold tag: dark bronze text on a pale sand fill. */
-  --cta-soft: #faf0d9;
-  --cta-soft-foreground: #7a4f08;
+  --cta: #c8102e;
+  --cta-hover: #a50d26;
+  --cta-foreground: #ffffff;
+  /* Red tag: dark red text on a pale red fill. */
+  --cta-soft: #fdecee;
+  --cta-soft-foreground: #9c0c23;
 
-  --accent: #0b4f43;
-  /* Text on a solid accent fill (9:1). Text on accent-soft uses accent-soft-foreground. */
+  --accent: #00843d;
+  /* Text on a solid accent fill (4.8:1). Text on accent-soft uses accent-soft-foreground. */
   --accent-foreground: #ffffff;
-  --accent-soft: #e3efea;
+  --accent-soft: #e6f4ec;
   /* Text and icons on an accent-soft fill. */
-  --accent-soft-foreground: #0a4539;
-  --accent-strong: #073a31;
+  --accent-soft-foreground: #00602c;
+  --accent-strong: #006b32;
 
-  --brand: oklch(0.525 0.08 202);
-  --brand-soft: oklch(0.955 0.028 202);
+  --brand: #00843d;
+  --brand-soft: #e6f4ec;
 
-  --success: oklch(0.53 0.14 150);
-  --success-soft: oklch(0.958 0.04 150);
+  --success: #00843d;
+  --success-soft: #e6f4ec;
 
-  --danger: oklch(0.577 0.245 27.325);
+  --danger: #c8102e;
 
-  --ring: #0b4f43;
+  --ring: #00843d;
 
-  /* Deep green band (home hero, hiring guide, banners). */
-  --ink: #07382f;
-  /* Gold accent text on the green band. */
-  --ink-accent: #ecc46c;
+  /* Black band (home hero, hiring guide, banners). */
+  --ink: #000000;
+  /* Accent on the black band. */
+  --ink-accent: #ffffff;
 
   --radius: 0.875rem;
 
-  --shadow-soft: 0 1px 2px 0 rgb(48 34 8 / 0.04), 0 1px 3px 0 rgb(48 34 8 / 0.04);
-  --shadow-card: 0 1px 2px rgb(48 34 8 / 0.04), 0 12px 32px -12px rgb(48 34 8 / 0.12);
-  --shadow-lift: 0 2px 4px rgb(48 34 8 / 0.05), 0 24px 48px -20px rgb(48 34 8 / 0.22);
+  --shadow-soft: 0 1px 2px 0 rgb(0 0 0 / 0.04), 0 1px 3px 0 rgb(0 0 0 / 0.04);
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.04), 0 12px 32px -12px rgb(0 0 0 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.05), 0 24px 48px -20px rgb(0 0 0 / 0.22);
 }
 
 /* -------------------------------------------------------------------------- */

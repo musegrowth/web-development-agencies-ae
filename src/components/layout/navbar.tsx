@@ -43,7 +43,7 @@ export function Navbar({ searchItems }: { searchItems: SearchItem[] }) {
           scrolled
             ? "border-border bg-background/72 shadow-card backdrop-blur-xl supports-[backdrop-filter]:bg-background/60"
             : overHero
-              ? // Over the green home hero the bar is solid, so links stay readable.
+              ? // Over the black home hero the bar is solid, so links stay readable.
                 "border-transparent bg-background shadow-card"
               : "border-transparent bg-transparent",
         )}

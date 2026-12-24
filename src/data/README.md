@@ -101,7 +101,7 @@ missing field hides its UI element rather than rendering an empty box.
 | `pricing_model` | string | How the agency charges, e.g. `"Project-based, monthly retainer"`. Shown in the home comparison table; left out, it shows "Not listed". |
 | `rating`, `reviews` | number | Rendered in the card header. Omit both and the card says "Not yet rated". |
 | `rating_source` | string | Where the rating comes from, e.g. `"Clutch"`, shown as "50 reviews on Clutch". |
-| `scores` | object | Editorial scores out of 10 for the home comparison table: `build_quality`, `process`, `results`, `team_depth`. `total` is optional; leave it out and the site shows the average of the four. Any score left out shows as "Not scored". |
+| `scores` | object | Editorial scores out of 10 for the home comparison table: `design_taste`, `process`, `results`, `team_depth`. `total` is optional; leave it out and the site shows the average of the four. Any score left out shows as "Not scored". |
 | `badges` | string[] | `verified`, `linkedin_verified`, `top_rated`, `google_partner`, `aws_partner`, `enterprise_ready`. Unknown keys are ignored. `verified` feeds the sidebar's Quick Stats count. |
 | `services` | string[] | Service tag pills. All of them show. |
 | `industries` | string[] | Search-only today. |

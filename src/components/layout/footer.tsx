@@ -13,8 +13,8 @@ export function Footer() {
           <div className="flex flex-col gap-6">
             <Logo />
             <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">
-              A directory of web development agencies based in the UAE, with
-              Clutch ratings, rates and team sizes side by side.
+              A directory of web development agencies based in the UAE, scored
+              on design taste, process, results and team depth.
             </p>
           </div>
 

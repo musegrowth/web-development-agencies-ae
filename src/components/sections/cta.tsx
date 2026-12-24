@@ -16,7 +16,7 @@ type CTAProps = {
 
 export function CTA({
   title = "Ready to find your web development agency?",
-  description = "Compare UAE web development agencies on reviews, rates and past clients, then contact the ones that fit.",
+  description = "Compare UAE web development agencies on their scores, rates and past clients, then contact the ones that fit.",
   primary = { label: "Browse top agencies", href: "/categories/web-development" },
   secondary = { label: "Our Methodology", href: "/how-we-rank" },
 }: CTAProps) {
