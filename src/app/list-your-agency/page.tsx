@@ -57,7 +57,7 @@ const requirements = [
 const notAccepted = [
   "Freelancers and single-person consultancies",
   "Lead resellers and white-label brokers",
-  "Agencies that serve the UAE only from abroad",
+  "Agencies that serve UAE only from abroad",
   "Agencies unwilling to provide client references",
 ];
 
@@ -111,7 +111,7 @@ export default function ListYourAgencyPage() {
     <>
       <PageHeader
         title="Get listed where UAE companies look for web developers"
-        description="Web Development Agencies AE lists web development agencies based in the UAE. Listing is free, positions cannot be bought, and every application is read by an editor."
+        description="Web Development Agencies AE lists web development agencies based in UAE. Listing is free, positions cannot be bought, and every application is read by an editor."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "List Your Agency" }]}
         actions={
           <>

@@ -78,7 +78,7 @@ const sections: LegalSection[] = [
   {
     heading: "International transfers",
     body: [
-      "Cloudflare serves the site from data centres around the world, and Resend may process email in the United States. Your data may therefore be processed outside the UAE. Where data leaves the EEA or the UK, these providers rely on Standard Contractual Clauses.",
+      "Cloudflare serves the site from data centres around the world, and Resend may process email in the United States. Your data may therefore be processed outside UAE. Where data leaves the EEA or the UK, these providers rely on Standard Contractual Clauses.",
     ],
   },
   {

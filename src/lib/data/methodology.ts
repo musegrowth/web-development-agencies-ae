@@ -97,7 +97,7 @@ export const pillars: Pillar[] = [
     key: "team",
     name: "Team depth",
     icon: Users,
-    question: "Is there an established team behind the website, and can you find it in the UAE?",
+    question: "Is there an established team behind the website, and can you find it in UAE?",
     summary:
       "Size and age show whether an agency can absorb a problem. Named people and an address show who you would be dealing with.",
     checks: [
@@ -117,7 +117,7 @@ export const process: { title: string; description: string; icon: LucideIcon }[]
   {
     title: "Find",
     description:
-      "An agency applies, or we find it on a public source such as Clutch. Its Clutch profile must show a base in the UAE and web development as a service.",
+      "An agency applies, or we find it on a public source such as Clutch. Its Clutch profile must show a base in UAE and web development as a service.",
     icon: FileSearch,
   },
   {
@@ -223,7 +223,7 @@ export const methodologyFaqs = [
   {
     question: "Why is an agency I know not ranked?",
     answer:
-      "We may not have reviewed it yet, or its Clutch profile may show a base outside the UAE. You can suggest it through the contact page.",
+      "We may not have reviewed it yet, or its Clutch profile may show a base outside UAE. You can suggest it through the contact page.",
   },
   {
     question: "Does a high score mean an agency is right for my project?",

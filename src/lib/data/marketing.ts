@@ -85,7 +85,7 @@ export const hiringGuide: HiringGuideTopic[] = [
   {
     id: "payments",
     title: "Settle payments, VAT and hosting early",
-    body: "An online store in the UAE needs AED prices, 5% VAT on invoices and a payment gateway that will approve your trade licence. Gateway approval can take longer than the integration itself, so apply while the site is being built. If your data has to stay in the country, say so before the agency chooses a host.",
+    body: "An online store in UAE needs AED prices, 5% VAT on invoices and a payment gateway that will approve your trade licence. Gateway approval can take longer than the integration itself, so apply while the site is being built. If your data has to stay in the country, say so before the agency chooses a host.",
     question:
       "Which UAE payment gateways have you integrated, and where will our site and customer data be hosted?",
   },
@@ -108,7 +108,7 @@ export const hiringGuide: HiringGuideTopic[] = [
 /** Home page FAQs. The home page puts a "top agencies" answer, built from the live ranking, first. */
 export const faqs = [
   {
-    question: `How do you rank web development agencies in the UAE in ${rankingYear}?`,
+    question: `How do you rank web development agencies in UAE in ${rankingYear}?`,
     answer:
       "Each agency gets a score out of 10 on four equally weighted pillars. Design taste is a review of the agency’s own website on desktop and mobile, plus an automated accessibility test. Process looks at whether it explains how it plans, tests, hands over and supports a build. Results covers its Clutch rating, review volume, named clients and measured outcomes. Team depth covers size, years in business, in-house disciplines, named leaders and its UAE address. The total is the average, and the highest total ranks first.",
   },
@@ -123,14 +123,14 @@ export const faqs = [
       "It plans, builds and launches websites, online stores and web apps. The work covers choosing a platform, coding the front end, setting up the CMS or database, connecting payments and other systems, testing and going live. Most agencies also offer maintenance afterwards. Some, such as Blue Beetle and Tequila, design the site as well, so you do not need a separate design studio.",
   },
   {
-    question: "How do I choose a web development agency in the UAE?",
+    question: "How do I choose a web development agency in UAE?",
     answer:
       "Shortlist three agencies that have built something of your size on the platform you want. Open their live client sites on a phone, run one through Google’s PageSpeed Insights and try the Arabic version if you need one. On Clutch, look at the number of reviews as well as the rating, because 4.9 from 50 reviews tells you more than 5.0 from 5. Then ask each agency who will write the code and who owns it at the end.",
   },
   {
     question: "Should I hire an agency in Dubai or outsource the build abroad?",
     answer:
-      "A Dubai team can meet you in person, works your hours and is likely to know local payment gateways, VAT invoicing and Arabic layouts. An overseas team may cost less, but you manage it at a distance. Many agencies sit in between: CodeFulcrum has offices in the UAE and Pakistan, and Blink22 has locations in Dubai, Alexandria and Doha. Ask where your developers will sit before comparing rates.",
+      "A Dubai team can meet you in person, works your hours and is likely to know local payment gateways, VAT invoicing and Arabic layouts. An overseas team may cost less, but you manage it at a distance. Many agencies sit in between: CodeFulcrum has offices in UAE and Pakistan, and Blink22 has locations in Dubai, Alexandria and Doha. Ask where your developers will sit before comparing rates.",
   },
   {
     question: "Is this directory free to use?",
@@ -149,6 +149,6 @@ export const faqs = [
   {
     question: "How is this different from Clutch?",
     answer:
-      "Clutch covers thousands of companies worldwide, includes firms that only serve the UAE from abroad and sells sponsored positions. We list only agencies based in the UAE, score each one on four pillars and sell nothing. Clutch’s rating and review count are part of the results score, so open the agency’s Clutch page to read the reviews themselves.",
+      "Clutch covers thousands of companies worldwide, includes firms that only serve UAE from abroad and sells sponsored positions. We list only agencies based in UAE, score each one on four pillars and sell nothing. Clutch’s rating and review count are part of the results score, so open the agency’s Clutch page to read the reviews themselves.",
   },
 ];

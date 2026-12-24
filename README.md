@@ -1,6 +1,6 @@
 # Web Development Agencies AE
 
-A directory of web development agencies based in the UAE, for companies hiring a web developer.
+A directory of web development agencies based in UAE, for companies hiring a web developer.
 
 Agencies are ranked by total score. The points behind every score are in `docs/scoring-2026-12.md`; the method is on
 `/how-we-rank`. When you re-score, update `scores` and `rank` together in `src/data/listicles.json`.

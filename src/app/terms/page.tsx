@@ -21,7 +21,7 @@ const sections: LegalSection[] = [
   {
     heading: "What the Service is",
     body: [
-      "We publish an editorially curated directory of web development agencies in the UAE and route project briefs from buyers to the agencies they approve. We are not a party to any engagement between a buyer and an agency, and we do not act as agent, broker, or guarantor for either side.",
+      "We publish an editorially curated directory of web development agencies in UAE and route project briefs from buyers to the agencies they approve. We are not a party to any engagement between a buyer and an agency, and we do not act as agent, broker, or guarantor for either side.",
       "The Service is free. Buyers pay nothing to browse, compare, or submit briefs, and agencies pay nothing to apply or be listed. There are no paid plans.",
       "Rankings follow the order explained on our How We Rank page and use information from public sources and from agencies. They are not a warranty of performance.",
     ],

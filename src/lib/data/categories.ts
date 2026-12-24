@@ -95,7 +95,7 @@ export const categories: Category[] = [
     group: "eCommerce & CMS",
     icon: Store,
     description:
-      "Shopify themes, apps and migrations for retailers selling in the UAE and the wider Gulf.",
+      "Shopify themes, apps and migrations for retailers selling in UAE and the wider Gulf.",
     agencies: 0,
   },
   {
