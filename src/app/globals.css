@@ -290,7 +290,22 @@
   will-change: transform, opacity;
 }
 
+/* Hero underline. The text itself never waits for an animation. */
+@keyframes draw-line {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+.draw-line {
+  stroke-dasharray: 1;
+}
+
 @media (prefers-reduced-motion: no-preference) {
+  .draw-line {
+    animation: draw-line 0.6s 0.2s ease-out backwards;
+  }
+
   .pattern-float {
     animation: pattern-float 16s ease-in-out infinite;
   }

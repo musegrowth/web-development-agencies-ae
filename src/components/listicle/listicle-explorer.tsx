@@ -70,12 +70,15 @@ export function ListicleExplorer({ listicle }: { listicle: Listicle }) {
   // states and must not share the same copy or the same call to action.
   const isEmptyListicle = listicle.agencies.length === 0;
 
+  // One view needs no tabs, and on phones the list matters more than "Top 10".
+  const hasTabs = listicle.lists.length > 1;
+
   return (
     <div>
       {/* List navigation -------------------------------------------------- */}
-      <nav
+      {hasTabs ? <nav
         aria-label="Agency list views"
-        className="-mx-5 overflow-x-auto border-b border-border px-5 no-scrollbar sm:-mx-6 sm:px-6 lg:mx-0 lg:px-0"
+        className="-mx-5 hidden overflow-x-auto border-b border-border px-5 no-scrollbar sm:-mx-6 sm:block sm:px-6 lg:mx-0 lg:px-0"
       >
         <ul className="flex min-w-max items-center gap-1">
           {listicle.lists.map((list) => {
@@ -107,32 +110,59 @@ export function ListicleExplorer({ listicle }: { listicle: Listicle }) {
             );
           })}
         </ul>
-      </nav>
+      </nav> : null}
 
-      <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-8">
-        {/* Filters ------------------------------------------------------- */}
-        <div className="lg:sticky lg:top-24 lg:self-start">
-          <h2 className="sr-only">Filter agencies</h2>
+      <div
+        className={cn(
+          "grid grid-cols-1 lg:grid-cols-[17rem_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:gap-x-8",
+          hasTabs && "sm:mt-6",
+        )}
+      >
+        <div className="flex items-center gap-2 lg:col-start-2">
+          <div className="relative min-w-0 flex-1">
+            <Search className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+            <label htmlFor="listicle-filter" className="sr-only">
+              Filter agencies by name or location
+            </label>
+            <input
+              id="listicle-filter"
+              type="search"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder="Name or location"
+              className="h-12 w-full rounded-full border border-input bg-elevated pl-11 pr-11 text-base text-foreground sm:text-sm shadow-soft transition-colors placeholder:text-muted-foreground focus-visible:border-accent/60"
+            />
+            {query ? (
+              <button
+                type="button"
+                onClick={() => setQuery("")}
+                className="absolute right-3 top-1/2 grid size-7 -translate-y-1/2 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-surface hover:text-foreground"
+              >
+                <X className="size-3.5" />
+                <span className="sr-only">Clear search</span>
+              </button>
+            ) : null}
+          </div>
           <button
             type="button"
             onClick={() => setFiltersOpen((open) => !open)}
             aria-expanded={filtersOpen}
-            className="flex w-full items-center justify-between gap-2 rounded-2xl border border-border bg-elevated px-4 py-3 text-sm font-medium text-foreground transition-colors hover:border-border-strong lg:hidden"
+            aria-controls="listicle-filters"
+            className="flex h-12 shrink-0 items-center gap-2 rounded-full border border-border bg-elevated px-4 text-sm font-medium text-foreground transition-colors hover:border-border-strong lg:hidden"
           >
-            <span className="flex items-center gap-2">
-              <SlidersHorizontal className="size-4 text-accent" />
-              Filters
-              {activeFilterCount ? (
-                <span className="rounded-full bg-primary px-1.5 py-0.5 text-xs font-semibold text-primary-foreground">
-                  {activeFilterCount}
-                </span>
-              ) : null}
-            </span>
-            <span className="text-xs text-muted-foreground">
-              {filtersOpen ? "Hide" : "Show"}
-            </span>
+            <SlidersHorizontal aria-hidden className="size-4 text-accent" />
+            Filters
+            {activeFilterCount ? (
+              <span className="rounded-full bg-primary px-1.5 py-0.5 text-xs font-semibold text-primary-foreground">
+                {activeFilterCount}
+              </span>
+            ) : null}
           </button>
+        </div>
 
+        {/* Filters ------------------------------------------------------- */}
+        <div id="listicle-filters" className="lg:sticky lg:top-24 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:self-start">
+          <h2 className="sr-only">Filter agencies</h2>
           <FilterSidebar
             facets={listicle.facets}
             teamSizes={teamSizes}
@@ -149,33 +179,8 @@ export function ListicleExplorer({ listicle }: { listicle: Listicle }) {
         </div>
 
         {/* Results -------------------------------------------------------- */}
-        <div>
+        <div className="lg:col-start-2">
           <h2 className="sr-only">Ranked agencies</h2>
-          <div className="relative">
-            <Search className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-            <label htmlFor="listicle-filter" className="sr-only">
-              Filter agencies by name or location
-            </label>
-            <input
-              id="listicle-filter"
-              type="search"
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder="Filter agencies by name or location…"
-              className="h-12 w-full rounded-full border border-input bg-elevated pl-11 pr-11 text-base text-foreground sm:text-sm shadow-soft transition-colors placeholder:text-muted-foreground focus-visible:border-accent/60"
-            />
-            {query ? (
-              <button
-                type="button"
-                onClick={() => setQuery("")}
-                className="absolute right-3 top-1/2 grid size-7 -translate-y-1/2 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-surface hover:text-foreground"
-              >
-                <X className="size-3.5" />
-                <span className="sr-only">Clear search</span>
-              </button>
-            ) : null}
-          </div>
-
           <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
             <p aria-live="polite" className="text-sm text-muted-foreground">
               Showing{" "}
@@ -201,7 +206,7 @@ export function ListicleExplorer({ listicle }: { listicle: Listicle }) {
           </div>
 
           {results.length ? (
-            <ol className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2">
+            <ol className="mt-3 grid grid-cols-1 gap-3 sm:mt-5 sm:gap-4 md:grid-cols-2">
               {results.map((agency) => (
                 <li key={agency.slug} className="h-full">
                   <ListicleAgencyCard agency={agency} />

@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { useSearchParams } from "next/navigation";
-import { ChevronDown, RotateCcw, Search } from "lucide-react";
+import { ChevronDown, RotateCcw, Search, SlidersHorizontal } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 
@@ -37,6 +37,7 @@ function FilterCell({
   onChange,
   options,
   format = (option) => `${option.value} (${option.count})`,
+  className,
 }: {
   id: string;
   label: string;
@@ -45,6 +46,7 @@ function FilterCell({
   onChange: (value: string) => void;
   options: Option[];
   format?: (option: Option) => string;
+  className?: string;
 }) {
   const active = value !== "";
   return (
@@ -53,6 +55,7 @@ function FilterCell({
         "relative h-16 bg-elevated transition-colors focus-within:bg-surface hover:bg-surface",
         active &&
           "bg-accent-soft/60 hover:bg-accent-soft/60 focus-within:bg-accent-soft/60",
+        className,
       )}
     >
       {/* The select fills the cell so a click anywhere opens it; the label sits on top. */}
@@ -139,6 +142,9 @@ export function AgenciesBrowser({ agencies }: { agencies: ListicleAgency[] }) {
       (!filters.country || agency.location.state === filters.country),
   );
   const filtered = Object.values(filters).some(Boolean);
+  const [open, setOpen] = React.useState(false);
+  const activeCount = [filters.service, filters.industry, filters.team, filters.country].filter(Boolean).length;
+  const cell = open ? undefined : "max-lg:hidden";
 
   return (
     <div>
@@ -162,12 +168,22 @@ export function AgenciesBrowser({ agencies }: { agencies: ListicleAgency[] }) {
             type="search"
             value={filters.q}
             onChange={(event) => set("q")(event.target.value)}
-            placeholder="Search name, city, service or industry"
+            placeholder="Name, city or service"
             autoComplete="off"
-            className="h-16 w-full bg-transparent pl-12 pr-4 text-base text-foreground outline-none placeholder:text-muted-foreground [&::-webkit-search-cancel-button]:hidden"
+            className="h-14 w-full min-w-0 bg-transparent pl-12 pr-4 text-base lg:h-16 text-foreground outline-none placeholder:text-muted-foreground [&::-webkit-search-cancel-button]:hidden"
           />
+          <button
+            type="button"
+            onClick={() => setOpen((value) => !value)}
+            aria-expanded={open}
+            className="mr-2 inline-flex h-10 shrink-0 items-center gap-2 rounded-lg border border-border px-3 text-sm font-medium text-foreground lg:hidden"
+          >
+            <SlidersHorizontal aria-hidden className="size-4 text-accent" />
+            Filters{activeCount ? ` (${activeCount})` : ""}
+          </button>
         </div>
         <FilterCell
+          className={cell}
           id="agency-service"
           label="Service"
           anyLabel="Any service"
@@ -176,6 +192,7 @@ export function AgenciesBrowser({ agencies }: { agencies: ListicleAgency[] }) {
           options={services}
         />
         <FilterCell
+          className={cell}
           id="agency-industry"
           label="Industry"
           anyLabel="Any industry"
@@ -184,6 +201,7 @@ export function AgenciesBrowser({ agencies }: { agencies: ListicleAgency[] }) {
           options={industries}
         />
         <FilterCell
+          className={cell}
           id="agency-team"
           label="Team size"
           anyLabel="Any size"
@@ -193,6 +211,7 @@ export function AgenciesBrowser({ agencies }: { agencies: ListicleAgency[] }) {
           format={(option) => `${option.value} people (${option.count})`}
         />
         <FilterCell
+          className={cell}
           id="agency-country"
           label="Emirate"
           anyLabel="Any emirate"
@@ -202,7 +221,7 @@ export function AgenciesBrowser({ agencies }: { agencies: ListicleAgency[] }) {
         />
       </div>
 
-      <div className="mt-8 flex items-center justify-between gap-4">
+      <div className="mt-5 flex sm:mt-8 items-center justify-between gap-4">
         <p role="status" className="text-sm text-muted-foreground">
           Showing{" "}
           <span className="font-semibold text-foreground">{shown.length}</span>{" "}
@@ -221,7 +240,7 @@ export function AgenciesBrowser({ agencies }: { agencies: ListicleAgency[] }) {
       </div>
 
       {shown.length > 0 ? (
-        <ol className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-2">
+        <ol className="mt-3 grid grid-cols-1 gap-3 sm:mt-5 sm:gap-5 md:grid-cols-2">
           {shown.map((agency) => (
             <li key={agency.slug} className="h-full">
               <ListicleAgencyCard agency={agency} />

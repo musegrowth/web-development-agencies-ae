@@ -12,11 +12,11 @@ const RANKING_SLUG = "web-development";
 
 /** Score columns, in display order. Shown once at least one agency has a total score. */
 const scoreColumns: { key: keyof AgencyScores; label: string }[] = [
+  { key: "total", label: "Total" },
   { key: "design", label: "Design taste" },
   { key: "process", label: "Process" },
   { key: "results", label: "Results" },
   { key: "team", label: "Team depth" },
-  { key: "total", label: "Total" },
 ];
 
 function ScorePill({ value, strong }: { value?: number; strong?: boolean }) {
@@ -77,15 +77,15 @@ export function ComparisonTable() {
                 </caption>
                 <thead>
                   <tr className="border-b border-border bg-surface text-overline font-semibold uppercase text-muted-foreground">
-                    <th scope="col" className="w-16 py-3.5 pl-5 pr-4 sm:pl-6">Rank</th>
-                    <th scope="col" className="min-w-52 px-4 py-3.5">Agency</th>
-                    <th scope="col" className="min-w-40 px-4 py-3.5">Based in</th>
-                    <th scope="col" className="min-w-44 px-4 py-3.5">Pricing model</th>
+                    <th scope="col" className="w-12 py-3.5 pl-3 pr-1 sm:w-16 sm:pl-6 sm:pr-4">Rank</th>
+                    <th scope="col" className="min-w-44 px-2 py-3.5 sm:min-w-52 sm:px-4">Agency</th>
                     {(scored ? scoreColumns : facts).map((column) => (
                       <th key={column.label} scope="col" className="px-4 py-3.5 last:pr-5 sm:last:pr-6">
                         {column.label}
                       </th>
                     ))}
+                    <th scope="col" className="min-w-40 px-4 py-3.5">Based in</th>
+                    <th scope="col" className="min-w-44 px-4 py-3.5">Pricing model</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-border">
@@ -94,12 +94,12 @@ export function ComparisonTable() {
                       key={agency.slug}
                       className="transition-colors duration-150 hover:bg-surface/70"
                     >
-                      <td className="py-4 pl-5 pr-4 sm:pl-6">
+                      <td className="py-4 pl-3 pr-1 sm:pl-6 sm:pr-4">
                         <span className="grid size-8 place-items-center rounded-full bg-surface font-display text-sm font-bold tabular-nums text-foreground ring-1 ring-border">
                           {agency.rank}
                         </span>
                       </td>
-                      <th scope="row" className="px-4 py-4 font-normal">
+                      <th scope="row" className="px-2 py-4 font-normal sm:px-4">
                         <Link
                           href={agency.profileHref}
                           className="flex items-center gap-3 font-semibold text-foreground hover:text-accent"
@@ -108,21 +108,6 @@ export function ComparisonTable() {
                           {agency.name}
                         </Link>
                       </th>
-                      <td className="px-4 py-4 text-foreground">
-                        {agency.location.city || agency.location.country || (
-                          <span className="text-muted-foreground">Not listed</span>
-                        )}
-                        {agency.location.city && agency.location.country ? (
-                          <span className="block text-xs text-muted-foreground">
-                            {agency.location.country}
-                          </span>
-                        ) : null}
-                      </td>
-                      <td className="max-w-56 px-4 py-4 leading-relaxed text-foreground">
-                        {agency.pricingModel ?? (
-                          <span className="text-muted-foreground">Not listed</span>
-                        )}
-                      </td>
                       {scored ? null : facts.map((fact) => (
                         <td
                           key={fact.label}
@@ -141,6 +126,21 @@ export function ComparisonTable() {
                           />
                         </td>
                       ))}
+                      <td className="px-4 py-4 text-foreground">
+                        {agency.location.city || agency.location.country || (
+                          <span className="text-muted-foreground">Not listed</span>
+                        )}
+                        {agency.location.city && agency.location.country ? (
+                          <span className="block text-xs text-muted-foreground">
+                            {agency.location.country}
+                          </span>
+                        ) : null}
+                      </td>
+                      <td className="max-w-56 px-4 py-4 leading-relaxed text-foreground">
+                        {agency.pricingModel ?? (
+                          <span className="text-muted-foreground">Not listed</span>
+                        )}
+                      </td>
                     </tr>
                   ))}
                 </tbody>

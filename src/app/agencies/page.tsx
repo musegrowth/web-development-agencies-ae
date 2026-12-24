@@ -1,5 +1,4 @@
 import { pageMetadata } from "@/lib/metadata";
-import { serviceStats } from "@/lib/directory";
 import { getFeaturedListicleAgencies } from "@/lib/listicle";
 import { PageHeader } from "@/components/layout/page-header";
 import { CityNav } from "@/components/listicle/city-nav";
@@ -16,27 +15,15 @@ export const metadata = pageMetadata({
 
 export default function AgenciesPage() {
   const agencies = getFeaturedListicleAgencies(Number.MAX_SAFE_INTEGER);
-  const stats = serviceStats(agencies);
-
-  const sentences = [`Every agency we list, highest score first.`];
-  if (stats.rated > 0 && stats.medianRating !== undefined) {
-    sentences.push(
-      `${stats.rated} of the ${stats.total} carry a Clutch rating (median ${stats.medianRating.toFixed(1)} across ${stats.reviews.toLocaleString()} reviews)${
-        stats.topCountry
-          ? `, and ${stats.topCountry.count} are based in ${/^United /.test(stats.topCountry.label) ? "the " : ""}${stats.topCountry.label}`
-          : ""
-      }.`,
-    );
-  }
-  sentences.push("Filters run in your browser, and nothing here is sponsored.");
 
   return (
     <>
       <PageHeader
         title="All web development agencies in UAE"
-        description={sentences.join(" ")}
+        description={`All ${agencies.length} agencies we list, highest score first. Nothing here is sponsored.`}
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Agencies" }]}
-        className="pb-20 sm:pb-24"
+        compact
+        className="pb-14 sm:pb-16"
       >
         <CityNav />
       </PageHeader>

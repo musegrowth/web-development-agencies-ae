@@ -9,7 +9,7 @@ import {
 
 import { siteConfig } from "@/lib/data/site";
 import { getCategory } from "@/lib/data/categories";
-import { listNames, serviceHref, serviceStats } from "@/lib/directory";
+import { serviceHref, serviceStats } from "@/lib/directory";
 import { getRelatedListicles, listiclePath, type Listicle } from "@/lib/listicle";
 import { PageHeader } from "@/components/layout/page-header";
 import { CityNav } from "@/components/listicle/city-nav";
@@ -28,15 +28,6 @@ export function ListiclePage({ listicle }: { listicle: Listicle }) {
   const place = listicle.city ? ` in ${listicle.city.name}` : "";
   const related = getRelatedListicles(listicle);
   const stats = serviceStats(listicle.agencies);
-  const top = [...listicle.agencies]
-    .sort((a, b) => a.rank - b.rank)
-    .slice(0, 3)
-    .map((agency) => agency.name);
-  const intro = listicle.subheading || listicle.description;
-  const lead =
-    top.length > 1
-      ? `${intro} First is ${top[0]}, followed by ${listNames(top.slice(1))}.`
-      : intro;
   const pageUrl = `${siteConfig.url}${listiclePath(listicle)}`;
 
   const structuredData = {
@@ -84,7 +75,7 @@ export function ListiclePage({ listicle }: { listicle: Listicle }) {
 
       <PageHeader
         title={listicle.heading}
-        description={lead}
+        description={listicle.subheading || listicle.description}
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Categories", href: "/categories" },
@@ -96,59 +87,14 @@ export function ListiclePage({ listicle }: { listicle: Listicle }) {
               ]
             : [{ label: listicle.name }]),
         ]}
-        className="pb-10 sm:pb-12"
+        compact
       >
         <CityNav
           slug={listicle.slug}
           current={listicle.city?.slug ?? "uae"}
-          className="mb-6"
+          className={stats.total > 0 ? undefined : "mb-6"}
         />
-        {stats.total > 0 ? (
-          <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-            <StatTile
-              icon={Building2}
-              label="Ranked agencies"
-              value={String(stats.total)}
-              hint={
-                listicle.updated ? `Updated ${listicle.updated}` : undefined
-              }
-            />
-            <StatTile
-              icon={Star}
-              label="Median Clutch rating"
-              value={
-                stats.medianRating !== undefined
-                  ? stats.medianRating.toFixed(1)
-                  : "Not rated"
-              }
-              hint={
-                stats.rated > 0
-                  ? `${stats.rated} rated, ${stats.reviews.toLocaleString()} reviews`
-                  : "No ratings yet"
-              }
-            />
-            <StatTile
-              icon={Users}
-              label="Most common team size"
-              value={stats.topTeamSize?.label ?? "Not listed"}
-              hint={
-                stats.topTeamSize
-                  ? `${stats.topTeamSize.count} of ${stats.total}`
-                  : undefined
-              }
-            />
-            <StatTile
-              icon={MapPin}
-              label="Most common base"
-              value={stats.topCity?.label ?? "Not listed"}
-              hint={
-                stats.topCity
-                  ? `${stats.topCity.count} of ${stats.total}`
-                  : undefined
-              }
-            />
-          </dl>
-        ) : (
+        {stats.total > 0 ? null : (
           <div className="flex flex-wrap items-center gap-2.5">
             {category ? (
               <span className="inline-flex items-center gap-2 rounded-full border border-border bg-elevated px-3.5 py-2 text-sm text-foreground">
@@ -186,7 +132,7 @@ export function ListiclePage({ listicle }: { listicle: Listicle }) {
       </PageHeader>
 
       {/* Navigation + filters + ranked grid --------------------------------- */}
-      <Section className="bg-background pb-12 pt-8 sm:pb-14 sm:pt-10 lg:pb-16 lg:pt-12">
+      <Section className="bg-background pb-12 pt-4 sm:pb-14 sm:pt-6 lg:pb-16 lg:pt-8">
         <Container size="wide">
           <ListicleExplorer listicle={listicle} />
         </Container>
@@ -195,6 +141,52 @@ export function ListiclePage({ listicle }: { listicle: Listicle }) {
       {/* README + assistant summary + related sub-categories ---------------- */}
       <Section className="border-t border-border bg-surface py-14 sm:py-16 lg:py-20">
         <Container size="wide">
+          {stats.total > 0 ? (
+            <dl className="mb-6 grid grid-cols-2 gap-3 lg:mb-8 lg:grid-cols-4">
+              <StatTile
+                icon={Building2}
+                label="Ranked agencies"
+                value={String(stats.total)}
+                hint={
+                  listicle.updated ? `Updated ${listicle.updated}` : undefined
+                }
+              />
+              <StatTile
+                icon={Star}
+                label="Median Clutch rating"
+                value={
+                  stats.medianRating !== undefined
+                    ? stats.medianRating.toFixed(1)
+                    : "Not rated"
+                }
+                hint={
+                  stats.rated > 0
+                    ? `${stats.rated} rated, ${stats.reviews.toLocaleString()} reviews`
+                    : "No ratings yet"
+                }
+              />
+              <StatTile
+                icon={Users}
+                label="Most common team size"
+                value={stats.topTeamSize?.label ?? "Not listed"}
+                hint={
+                  stats.topTeamSize
+                    ? `${stats.topTeamSize.count} of ${stats.total}`
+                    : undefined
+                }
+              />
+              <StatTile
+                icon={MapPin}
+                label="Most common base"
+                value={stats.topCity?.label ?? "Not listed"}
+                hint={
+                  stats.topCity
+                    ? `${stats.topCity.count} of ${stats.total}`
+                    : undefined
+                }
+              />
+            </dl>
+          ) : null}
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-8">
             <div className="flex flex-col gap-6">
               {listicle.readme ? (

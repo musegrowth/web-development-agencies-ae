@@ -15,7 +15,7 @@ export function Logo({
       href={href}
       aria-label={`${siteConfig.name} home page`}
       className={cn(
-        "group inline-flex items-center gap-2 font-display text-lg font-bold text-foreground",
+        "group inline-flex items-center gap-2 font-display text-[0.9375rem] font-bold text-foreground sm:text-lg",
         className,
       )}
     >
@@ -25,7 +25,7 @@ export function Logo({
           <path d="M14.6 6.6 7.4 14.4l7.2 7.8M17.4 9.8l7.2 7.8-7.2 7.8" fill="none" stroke="currentColor" strokeWidth="4.6" />
         </svg>
       </span>
-      <span className="leading-tight">
+      <span className="leading-tight min-[360px]:whitespace-nowrap">
         {siteConfig.name}
         <span className="text-cta">.</span>
       </span>

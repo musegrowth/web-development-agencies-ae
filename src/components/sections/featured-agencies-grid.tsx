@@ -39,9 +39,17 @@ function Stars({ rating }: { rating: number }) {
   );
 }
 
-function Detail({ icon: Icon, children }: { icon: LucideIcon; children: React.ReactNode }) {
+function Detail({
+  icon: Icon,
+  className,
+  children,
+}: {
+  icon: LucideIcon;
+  className?: string;
+  children: React.ReactNode;
+}) {
   return (
-    <li className="flex items-start gap-3">
+    <li className={cn("flex items-start gap-3", className)}>
       <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-background text-muted-foreground shadow-soft">
         <Icon aria-hidden className="size-3.5" />
       </span>
@@ -72,6 +80,13 @@ function FeaturedAgencyCard({ agency }: { agency: ListicleAgency }) {
       <span className="absolute left-4 top-4 rounded-full bg-surface-2 px-2 py-0.5 font-display text-xs font-semibold tabular-nums text-muted-foreground">
         #{agency.rank}
       </span>
+      {agency.scores.total !== undefined ? (
+        <span className="absolute right-4 top-4 rounded-lg bg-accent px-2 py-1 font-display text-sm font-bold leading-none tabular-nums text-accent-foreground">
+          <span className="sr-only">Our score: </span>
+          {agency.scores.total.toFixed(1)}
+          <span className="text-xs font-medium">/10</span>
+        </span>
+      ) : null}
 
       {/* Identity */}
       <div className="flex flex-col items-center px-6 pb-5 pt-8 text-center">
@@ -115,7 +130,7 @@ function FeaturedAgencyCard({ agency }: { agency: ListicleAgency }) {
         ) : null}
 
         {chips.length ? (
-          <ul className="mt-4 flex flex-wrap justify-center gap-2">
+          <ul className="mt-4 flex flex-wrap justify-center gap-2 max-sm:hidden">
             {chips.map((chip) => (
               <li
                 key={chip}
@@ -130,9 +145,9 @@ function FeaturedAgencyCard({ agency }: { agency: ListicleAgency }) {
 
       {/* Facts and action, on a grey ground */}
       <div className="flex flex-1 flex-col border-t border-border bg-surface">
-      <ul className="flex flex-1 flex-col gap-3 px-6 py-5">
+      <ul className="flex flex-1 flex-col gap-2 px-6 py-4 sm:gap-3 sm:py-5">
         {agency.services.length ? (
-          <Detail icon={Layers}>
+          <Detail icon={Layers} className="max-sm:hidden">
             <span className="font-medium text-foreground">{agency.services.length} services</span>
             {agency.services[0] ? <>, led by {agency.services[0]}</> : null}
           </Detail>
@@ -228,7 +243,7 @@ export function FeaturedAgenciesGrid({ agencies }: { agencies: ListicleAgency[] 
 
   return (
     <>
-      <ul aria-live="polite" className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <ul aria-live="polite" className="mt-8 grid sm:mt-12 grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {visible.map((agency) => (
           <li key={agency.slug} className="h-full">
             <FeaturedAgencyCard agency={agency} />

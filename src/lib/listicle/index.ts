@@ -167,7 +167,7 @@ export function getCityListicle(slug: string, citySlug: string): Listicle | unde
     heading,
     metaTitle: heading,
     metaDescription: `Compare ${agencies.length} web development companies in ${city.name} by score, hourly rate, team size and past clients. Free to use, and nobody can pay for a higher place.`,
-    subheading: `Compare ${agencies.length} web development companies in ${city.name} that build websites, online stores and web apps. Each is scored on design taste, process, results and team depth.`,
+    subheading: `Compare ${agencies.length} web development companies in ${city.name}, scored on design taste, process, results and team depth.`,
     description: `Web development agencies ${presence(city, agencies)}.`,
     readme: city.readme,
     faqs: cityFaqs(city, agencies),

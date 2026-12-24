@@ -4,7 +4,6 @@ import { getFeaturedListicleAgencies } from "@/lib/listicle";
 import { trustSignals } from "@/lib/data/site";
 import { Container, Section } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { CityNav } from "@/components/listicle/city-nav";
 import { FeaturedAgenciesGrid } from "@/components/sections/featured-agencies-grid";
 
 const trustIcons: Record<(typeof trustSignals)[number], LucideIcon> = {
@@ -24,7 +23,7 @@ export function FeaturedAgencies() {
           <SectionHeading
             align="left"
             title="Featured agencies"
-            description="The six highest-scoring web development agencies in the directory. Pick a city to see the full list for it."
+            description="The six highest-scoring web development agencies in the directory."
           >
             <ul className="flex flex-wrap items-center gap-2.5">
               {trustSignals.map((signal) => {
@@ -44,8 +43,6 @@ export function FeaturedAgencies() {
             </ul>
           </SectionHeading>
         </div>
-
-        <CityNav className="mt-8" />
 
         <FeaturedAgenciesGrid agencies={agencies} />
       </Container>

@@ -10,6 +10,7 @@ import {
   ShieldCheck,
   Star,
   Users,
+  Wallet,
 } from "lucide-react";
 
 import { cn } from "@/lib/utils";
@@ -99,6 +100,9 @@ export function AgencyLogo({
   );
 }
 
+/** Service tags shown on a phone. The rest are on the profile. */
+const PHONE_SERVICES = 2;
+
 const STRETCHED_LINK =
   "after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-ring sm:after:rounded-3xl";
 
@@ -133,52 +137,52 @@ export function ListicleAgencyCard({
     agency.name
   );
 
+  const cities = [agency.location.city, ...agency.officeCities].filter(Boolean);
+  const place = cities.length ? cities.join(" and ") : agency.location.label;
   const facts = [
-    agency.location.label
-      ? { icon: MapPin, text: agency.location.label }
-      : null,
-    agency.teamSize
-      ? { icon: Users, text: `${agency.teamSize} people` }
-      : null,
-    agency.founded
-      ? { icon: CalendarDays, text: `Est. ${agency.founded}` }
-      : null,
-  ].filter((fact): fact is { icon: typeof MapPin; text: string } => fact !== null);
+    place ? { icon: MapPin, text: place } : null,
+    agency.hourlyRate ? { icon: Wallet, text: agency.hourlyRate } : null,
+    agency.teamSize ? { icon: Users, text: `${agency.teamSize} people` } : null,
+    agency.founded ? { icon: CalendarDays, text: `Est. ${agency.founded}`, wideOnly: true } : null,
+  ].filter((fact): fact is { icon: typeof MapPin; text: string; wideOnly?: boolean } => fact !== null);
+
+  const { total } = agency.scores;
+  const pillarScores = [
+    { label: "Design", value: agency.scores.design },
+    { label: "Process", value: agency.scores.process },
+    { label: "Results", value: agency.scores.results },
+    { label: "Team", value: agency.scores.team },
+  ].filter((score): score is { label: string; value: number } => score.value !== undefined);
 
   const rating =
     typeof agency.rating === "number" ? (
-      <div className="shrink-0 text-right">
-        <p className="flex items-center justify-end gap-1">
-          <Star aria-hidden className="size-4 fill-accent text-accent" />
-          <span className="font-display text-lg font-bold leading-none tabular-nums text-foreground">
-            {agency.rating.toFixed(1)}
-          </span>
+      <>
+        <Star aria-hidden className="size-4 fill-accent text-accent" />
+        <span>
+          <span className="font-semibold tabular-nums text-foreground">{agency.rating.toFixed(1)}</span>
           <span className="sr-only"> out of 5</span>
-        </p>
-        <p className="mt-1 whitespace-nowrap text-xs text-muted-foreground">
-          {agency.reviews
-            ? `${agency.reviews} ${agency.reviews === 1 ? "review" : "reviews"}`
-            : "Rated"}
+          {agency.reviews ? ` (${agency.reviews})` : null}
           {agency.ratingSource ? ` on ${agency.ratingSource}` : null}
-        </p>
-      </div>
+        </span>
+      </>
     ) : (
-      <p className="shrink-0 whitespace-nowrap pt-1 text-xs text-muted-foreground">
-        Not yet rated
-      </p>
+      <>
+        <Star aria-hidden className="size-4" />
+        No Clutch rating
+      </>
     );
 
   return (
     <article
       className={cn(
-        "group relative flex h-full flex-col rounded-2xl border border-border bg-elevated p-5 transition-[border-color,box-shadow] duration-150 focus-within:border-accent/50 hover:border-accent/50 hover:shadow-card sm:rounded-3xl sm:p-6",
+        "group relative flex h-full flex-col rounded-2xl border border-border bg-elevated p-4 transition-[border-color,box-shadow] duration-150 focus-within:border-accent/50 hover:border-accent/50 hover:shadow-card sm:rounded-3xl sm:p-6",
         className,
       )}
     >
       {/* Header: mark, name, rating */}
-      <div className="flex items-start gap-4">
+      <div className="flex items-start gap-3 sm:gap-4">
         <div className="relative shrink-0">
-          <AgencyLogo agency={agency} />
+          <AgencyLogo agency={agency} className="size-12 sm:size-14" />
           {showRank ? (
             <span className="absolute -left-2 -top-2 grid size-7 place-items-center rounded-full bg-foreground font-display text-xs font-bold tabular-nums text-background ring-4 ring-elevated">
               <span className="sr-only">Rank </span>
@@ -198,19 +202,37 @@ export function ListicleAgencyCard({
           ) : null}
         </div>
 
-        {rating}
+        {total !== undefined ? (
+          <p className="shrink-0 rounded-lg bg-accent px-2.5 py-1.5 font-display leading-none text-accent-foreground">
+            <span className="sr-only">Our score: </span>
+            <span className="text-lg font-bold tabular-nums">{total.toFixed(1)}</span>
+            <span className="text-xs font-medium">/10</span>
+          </p>
+        ) : null}
       </div>
 
-      {facts.length ? (
-        <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-1.5 text-sm text-muted-foreground">
-          {facts.map(({ icon: Icon, text }) => (
-            <li key={text} className="flex items-center gap-1.5">
-              <Icon aria-hidden className="size-4" />
-              {text}
-            </li>
+      {pillarScores.length ? (
+        <dl className="mt-4 grid grid-cols-4 rounded-lg bg-surface py-2 text-center">
+          {pillarScores.map(({ label, value }) => (
+            <div key={label} className="flex flex-col-reverse">
+              <dt className="text-xs text-muted-foreground">{label}</dt>
+              <dd className="font-display text-sm font-semibold tabular-nums text-foreground">
+                {value.toFixed(1)}
+              </dd>
+            </div>
           ))}
-        </ul>
+        </dl>
       ) : null}
+
+      <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-sm text-muted-foreground sm:mt-4">
+        <li className="flex items-center gap-1.5">{rating}</li>
+        {facts.map(({ icon: Icon, text, wideOnly }) => (
+          <li key={text} className={cn("flex items-center gap-1.5", wideOnly && "max-sm:hidden")}>
+            <Icon aria-hidden className="size-4" />
+            {text}
+          </li>
+        ))}
+      </ul>
 
       {agency.badges.length ? (
         <div className="mt-3 flex flex-wrap gap-1.5">
@@ -221,17 +243,20 @@ export function ListicleAgencyCard({
       ) : null}
 
       {agency.description ? (
-        <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+        <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-muted-foreground sm:mt-4 sm:line-clamp-none">
           {agency.description}
         </p>
       ) : null}
 
       {agency.services.length ? (
-        <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Services">
-          {agency.services.map((service) => (
+        <ul className="mt-3 flex flex-wrap gap-1.5 sm:mt-4" aria-label="Services">
+          {agency.services.map((service, index) => (
             <li
               key={service}
-              className="rounded-full border border-border bg-surface px-2.5 py-1 text-xs font-medium leading-none text-foreground/80"
+              className={cn(
+                "rounded-full border border-border bg-surface px-2.5 py-1 text-xs font-medium leading-none text-foreground/80",
+                index >= PHONE_SERVICES && "max-sm:hidden",
+              )}
             >
               {service}
             </li>
@@ -240,8 +265,8 @@ export function ListicleAgencyCard({
       ) : null}
 
       {/* Footer: always last, so it lines up across a row */}
-      <div className="mt-auto flex items-center justify-between gap-3 pt-5">
-        <div className="flex w-full items-center justify-between gap-3 border-t border-border pt-4">
+      <div className="mt-auto flex items-center justify-between gap-3 pt-3 sm:pt-5">
+        <div className="flex w-full items-center justify-between gap-3 border-t border-border pt-3 sm:pt-4">
           <PlatformLinks links={agency.links} agencyName={agency.name} />
           {hasProfile ? (
             <span
