@@ -33,32 +33,37 @@ export function Hero() {
         >
           <motion.h1
             variants={item}
-            className="max-w-4xl text-balance text-4xl font-bold leading-[1.1] tracking-display sm:text-6xl"
+            className="max-w-5xl text-4xl font-bold leading-[1.12] tracking-display sm:text-6xl lg:text-7xl"
           >
-            Top{" "}
-            <span className="relative inline-block">
-              <span className="font-serif font-normal italic tracking-normal">
-                Web Development
+            {/* Two fixed lines from `sm` up; on phones each group wraps as a unit. */}
+            <span className="block">
+              Find Top{" "}
+              <span className="relative inline-block whitespace-nowrap">
+                <span className="font-serif font-normal italic tracking-normal">
+                  Web Development
+                </span>
+                <svg
+                  aria-hidden
+                  viewBox="0 0 300 12"
+                  fill="none"
+                  className="absolute -bottom-1 left-0 h-2.5 w-full text-cta"
+                  preserveAspectRatio="none"
+                >
+                  <motion.path
+                    d="M2 8.5C60 3.5 140 2 298 6"
+                    stroke="currentColor"
+                    strokeWidth="3"
+                    strokeLinecap="round"
+                    initial={{ pathLength: 0, opacity: 0 }}
+                    animate={{ pathLength: 1, opacity: 1 }}
+                    transition={{ duration: 0.6, delay: 0.4, ease: EASE }}
+                  />
+                </svg>
               </span>
-              <svg
-                aria-hidden
-                viewBox="0 0 300 12"
-                fill="none"
-                className="absolute -bottom-1 left-0 h-2.5 w-full text-cta"
-                preserveAspectRatio="none"
-              >
-                <motion.path
-                  d="M2 8.5C60 3.5 140 2 298 6"
-                  stroke="currentColor"
-                  strokeWidth="3"
-                  strokeLinecap="round"
-                  initial={{ pathLength: 0, opacity: 0 }}
-                  animate={{ pathLength: 1, opacity: 1 }}
-                  transition={{ duration: 0.6, delay: 0.4, ease: EASE }}
-                />
-              </svg>
             </span>{" "}
-            Agencies in UAE {rankingYear}
+            <span className="block">
+              Agencies in <span className="whitespace-nowrap">UAE {rankingYear}</span>
+            </span>
           </motion.h1>
 
           <motion.p
