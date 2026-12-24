@@ -1,0 +1,492 @@
+{
+  "_docs": "./README.md",
+  "version": "1.0.0",
+  "updated": "2026-12-24",
+  "defaults": {
+    "lists": [
+      {
+        "key": "top-lists",
+        "label": "Full ranking",
+        "limit": null
+      },
+      {
+        "key": "top-10",
+        "label": "Top 10",
+        "limit": 10
+      },
+      {
+        "key": "top-25",
+        "label": "Top 25",
+        "limit": 25
+      },
+      {
+        "key": "top-50",
+        "label": "Top 50",
+        "limit": 50
+      }
+    ],
+    "summarize_prompt": "Read the page at {{URL}} and summarise it for me: which UAE web development agencies are listed and what each is known for, how the order is decided, their team sizes, hourly rates and minimum project values, and the checks I should make before shortlisting one: live sites on my platform, Arabic and right-to-left support, page speed, code ownership and support after launch."
+  },
+  "categories": [
+    {
+      "slug": "web-development",
+      "name": "Web Development",
+      "description": "Websites built, rebuilt and maintained.",
+      "sub_categories": [
+        {
+          "slug": "web-development",
+          "name": "Web Development",
+          "flag": "featured",
+          "meta_title": "Top Web Development Agencies in the UAE (2027)",
+          "meta_description": "Compare the top web development agencies in the UAE for 2027 by Clutch rating, reviews, hourly rate and minimum project. No paid placement.",
+          "heading": "Top Web Development Agencies in the UAE in 2027",
+          "subheading": "Dubai-based agencies that build websites, online stores and web apps, listed in order of Clutch review volume.",
+          "description": "Web development agencies plan, build and maintain websites and web applications. Every agency here lists Dubai as its base and web development as a service on Clutch.",
+          "readme": {
+            "title": "About web development agencies in the UAE",
+            "summary": "A web development agency turns a design or a brief into a working website, store or web app, then keeps it running. In the UAE that often includes an Arabic version, local payment methods and hosting inside the country.",
+            "sections": [
+              {
+                "heading": "What a web development agency delivers",
+                "body": "Ask which of these are in scope before you compare quotes. A low price often leaves out content entry, the Arabic version or support after launch.",
+                "bullets": [
+                  "Technical planning: platform choice, integrations and hosting",
+                  "Front-end build in English and Arabic, including right-to-left layouts",
+                  "CMS or store setup, with training for your team",
+                  "Payment gateway, CRM and ERP integrations",
+                  "Testing, launch, analytics and a maintenance agreement"
+                ]
+              },
+              {
+                "heading": "How to evaluate past work",
+                "body": "Open three of the agency’s live websites on your phone. You can check speed, the Arabic version and the checkout yourself in ten minutes, and it tells you more than a portfolio page.",
+                "bullets": [
+                  "PageSpeed Insights results on a live client site",
+                  "An Arabic version that is properly mirrored, not only translated",
+                  "A site of similar size on the platform you plan to use",
+                  "A client who will tell you what happened after launch"
+                ]
+              },
+              {
+                "heading": "Typical engagement models",
+                "body": "A fixed price suits a website with an agreed scope. Time and material suits a web app whose requirements will change. A monthly retainer covers updates, security patches and small improvements after launch."
+              }
+            ]
+          },
+          "faqs": [
+            {
+              "question": "How much does a website cost in the UAE?",
+              "answer": "It depends on scope and seniority. Blue Beetle, a Dubai agency on this page, says most of its websites cost between AED 60,000 and AED 150,000, with complex builds usually starting at AED 160,000. On Clutch, minimum projects for the agencies listed here run from $1,000 to $25,000."
+            },
+            {
+              "question": "How long does it take to build a website?",
+              "answer": "A small company website usually takes four to eight weeks once content is ready. An online store or a bilingual corporate site often takes two to four months, and a custom web app longer. Late content and approvals cause most delays."
+            },
+            {
+              "question": "Does my UAE website need an Arabic version?",
+              "answer": "Most private company websites are not required to have one, but regulators in some sectors set their own rules, so check with yours. Arabic is worth budgeting for if you sell to government bodies or Arabic-speaking consumers. Plan it from the start, because right-to-left layouts affect every template."
+            },
+            {
+              "question": "Which platform should I choose?",
+              "answer": "WordPress and Webflow suit company websites that marketing teams edit often. Shopify suits most online stores. Laravel, Django, Node.js and React suit web apps with custom logic. Ask the agency why it recommends a platform and what moving away from it would involve."
+            },
+            {
+              "question": "How are the agencies on this page ranked?",
+              "answer": "They are ordered by number of Clutch reviews, highest first. We have not published editorial scores for them yet. When we do, each agency will be scored out of 10 on build quality, process, results and team depth, and the order will follow the total."
+            }
+          ],
+          "agencies": [
+            {
+              "slug": "shakuro",
+              "agency_title": "Shakuro",
+              "rank": 1,
+              "logo": {
+                "initials": "S",
+                "url": "/logos/shakuro.png"
+              },
+              "tagline": "Web development and product design company",
+              "description": "Web development and design company founded in 2006. Web development is 40% of its work on Clutch, the largest share of any agency in this directory, with builds in Ruby on Rails, .NET, React, Python and Webflow. Clients include Google, Metro, Proko and CGMA.",
+              "location": {
+                "city": "Dubai",
+                "state": "Dubai",
+                "country": "United Arab Emirates"
+              },
+              "team_size": "50 - 249",
+              "founded": 2006,
+              "min_project": "$5,000+",
+              "hourly_rate": "$25 - $49/hr",
+              "rating": 5.0,
+              "reviews": 63,
+              "rating_source": "Clutch",
+              "badges": [],
+              "services": [
+                "Web Development",
+                "Custom Software Development",
+                "Webflow Development",
+                "Web Design",
+                "UI/UX Design",
+                "Mobile App Development"
+              ],
+              "industries": [
+                "Education",
+                "Healthcare",
+                "Ecommerce",
+                "Fintech",
+                "Real Estate"
+              ],
+              "highlights": [
+                "40% of its Clutch service mix is web development",
+                "Clients include Google, Metro, Swyft, Proko and CGMA"
+              ],
+              "website_url": "",
+              "linkedin_url": "",
+              "clutch_url": "",
+              "designrush_url": "",
+              "scores": {}
+            },
+            {
+              "slug": "lumitech",
+              "agency_title": "Lumitech",
+              "rank": 2,
+              "logo": {
+                "initials": "L",
+                "url": "/logos/lumitech.png"
+              },
+              "tagline": "Custom software and web development company",
+              "description": "Dubai software company founded in 2022. Builds web platforms with Node.js, Next.js and React, and also modernises older systems. Clients shown on its site include Yas Holding, CoinDesk, Hilton Dubai Creek and CAA Canada.",
+              "location": {
+                "city": "Dubai",
+                "state": "Dubai",
+                "country": "United Arab Emirates"
+              },
+              "team_size": "50 - 249",
+              "founded": 2022,
+              "min_project": "$10,000+",
+              "hourly_rate": "$25 - $49/hr",
+              "rating": 5.0,
+              "reviews": 57,
+              "rating_source": "Clutch",
+              "badges": [],
+              "services": [
+                "Web Development",
+                "Custom Software Development",
+                "Legacy Modernisation",
+                "Mobile App Development",
+                "Cloud & DevOps",
+                "AI Integration",
+                "UI/UX Design"
+              ],
+              "industries": [
+                "Logistics",
+                "Healthcare",
+                "Real Estate",
+                "Ecommerce",
+                "Government"
+              ],
+              "highlights": [
+                "Sells fixed-price packages with a defined scope",
+                "Clients include Yas Holding, CoinDesk and Hilton Dubai Creek"
+              ],
+              "website_url": "",
+              "linkedin_url": "",
+              "clutch_url": "",
+              "designrush_url": "",
+              "scores": {},
+              "pricing_model": "Fixed price"
+            },
+            {
+              "slug": "musemind",
+              "agency_title": "Musemind",
+              "rank": 3,
+              "logo": {
+                "initials": "M",
+                "url": "/logos/musemind.png"
+              },
+              "tagline": "Product design and development company",
+              "description": "Design and development company headquartered in Dubai, with offices in Riyadh, Berlin and Dhaka. Builds websites and stores on Shopify and Webflow alongside product design work. Clients include Visa, Microsoft, Revolut and Tamara.",
+              "location": {
+                "city": "Dubai",
+                "state": "Dubai",
+                "country": "United Arab Emirates"
+              },
+              "team_size": "50 - 249",
+              "founded": 2021,
+              "min_project": "$10,000+",
+              "hourly_rate": "$50 - $99/hr",
+              "rating": 4.9,
+              "reviews": 50,
+              "rating_source": "Clutch",
+              "badges": [],
+              "services": [
+                "Web Development",
+                "Shopify Development",
+                "Webflow Development",
+                "Ecommerce Development",
+                "Website Redesign",
+                "Web Design",
+                "UI/UX Design"
+              ],
+              "industries": [
+                "Fintech",
+                "Healthcare",
+                "Real Estate",
+                "Travel & Hospitality",
+                "Logistics",
+                "Automotive"
+              ],
+              "highlights": [
+                "Offices in Dubai, Riyadh, Berlin and Dhaka",
+                "Clients include Visa, Microsoft, Revolut and Tamara"
+              ],
+              "website_url": "",
+              "linkedin_url": "",
+              "clutch_url": "",
+              "designrush_url": "",
+              "scores": {}
+            },
+            {
+              "slug": "blink22",
+              "agency_title": "Blink22",
+              "rank": 4,
+              "logo": {
+                "initials": "B",
+                "url": "/logos/blink22.png"
+              },
+              "tagline": "Digital product and web development company",
+              "description": "Digital product company founded in 2015, with locations in Dubai, Alexandria and Doha. Works mainly on AI and mobile products, with web development at 15% of its Clutch service mix. Clients include Salik, Careem, Jumia and Geidea.",
+              "location": {
+                "city": "Dubai",
+                "state": "Dubai",
+                "country": "United Arab Emirates"
+              },
+              "team_size": "50 - 249",
+              "founded": 2015,
+              "min_project": "$25,000+",
+              "hourly_rate": "$50 - $99/hr",
+              "rating": 4.9,
+              "reviews": 40,
+              "rating_source": "Clutch",
+              "badges": [],
+              "services": [
+                "Web Development",
+                "AI Development",
+                "Mobile App Development",
+                "UI/UX Design"
+              ],
+              "industries": [
+                "Fintech",
+                "Logistics",
+                "Ecommerce",
+                "Education",
+                "Retail"
+              ],
+              "highlights": [
+                "Locations in the UAE, Egypt and Qatar",
+                "Clients include Salik, Careem, Jumia and Geidea"
+              ],
+              "website_url": "",
+              "linkedin_url": "",
+              "clutch_url": "",
+              "designrush_url": "",
+              "scores": {}
+            },
+            {
+              "slug": "codefulcrum",
+              "agency_title": "CodeFulcrum",
+              "rank": 5,
+              "logo": {
+                "initials": "C",
+                "url": "/logos/codefulcrum.png"
+              },
+              "tagline": "Web app and custom software developer",
+              "description": "Software company founded in 2019, with offices in the UAE, Pakistan and the United States. Builds web apps with Django, Node.js, React and Next.js. Clients shown on its site include OhmConnect, TrackHero and Strada.",
+              "location": {
+                "city": "Dubai",
+                "state": "Dubai",
+                "country": "United Arab Emirates"
+              },
+              "team_size": "50 - 249",
+              "founded": 2019,
+              "min_project": "$10,000+",
+              "hourly_rate": "$25 - $49/hr",
+              "rating": 4.9,
+              "reviews": 19,
+              "rating_source": "Clutch",
+              "badges": [],
+              "services": [
+                "Web App Development",
+                "Custom Software Development",
+                "AI Development",
+                "Web Design",
+                "UI/UX Design"
+              ],
+              "industries": [
+                "Fintech",
+                "Healthcare",
+                "Automotive",
+                "Energy",
+                "Real Estate"
+              ],
+              "highlights": [
+                "Offers fixed price, time and material, or staff augmentation",
+                "Clients include OhmConnect, TrackHero and Strada"
+              ],
+              "website_url": "",
+              "linkedin_url": "",
+              "clutch_url": "",
+              "designrush_url": "",
+              "scores": {},
+              "pricing_model": "Fixed, T&M or staff augmentation"
+            },
+            {
+              "slug": "digital-gravity",
+              "agency_title": "Digital Gravity",
+              "rank": 6,
+              "logo": {
+                "initials": "DG",
+                "gradient": "from-emerald-700 to-teal-900"
+              },
+              "tagline": "Web development and digital marketing agency",
+              "description": "Dubai agency founded in 2014 that builds websites on WordPress, Laravel, React and headless CMS platforms, and runs SEO alongside. Clients shown on its site include DIFC, Dubai Police, DP World and ADIB.",
+              "location": {
+                "city": "Dubai",
+                "state": "Dubai",
+                "country": "United Arab Emirates"
+              },
+              "team_size": "50 - 249",
+              "founded": 2014,
+              "min_project": "$1,000+",
+              "hourly_rate": "$25 - $49/hr",
+              "rating": 4.9,
+              "reviews": 14,
+              "rating_source": "Clutch",
+              "badges": [],
+              "services": [
+                "Web Development",
+                "Web Design",
+                "Ecommerce Development",
+                "WordPress Development",
+                "Laravel Development",
+                "SEO",
+                "Mobile App Development"
+              ],
+              "industries": [
+                "Real Estate",
+                "Government",
+                "Healthcare",
+                "Hospitality",
+                "Education"
+              ],
+              "highlights": [
+                "Lowest minimum project in this directory, at $1,000",
+                "Clients include DIFC, Dubai Police, DP World and ADIB"
+              ],
+              "website_url": "",
+              "linkedin_url": "",
+              "clutch_url": "",
+              "designrush_url": "",
+              "scores": {}
+            },
+            {
+              "slug": "blue-beetle",
+              "agency_title": "Blue Beetle",
+              "rank": 7,
+              "logo": {
+                "initials": "BB",
+                "url": "/logos/blue-beetle.png"
+              },
+              "tagline": "Website design and build agency",
+              "description": "Dubai agency founded in 2004 that builds most of its websites on Webflow, with WordPress or Strapi where a project needs them. The team works remotely. Clients include Select Group, Rove Hotels, Shaza Hotels and Ali & Sons.",
+              "location": {
+                "city": "Dubai",
+                "state": "Dubai",
+                "country": "United Arab Emirates"
+              },
+              "team_size": "10 - 49",
+              "founded": 2004,
+              "min_project": "$10,000+",
+              "hourly_rate": "$100 - $149/hr",
+              "rating": 4.9,
+              "reviews": 11,
+              "rating_source": "Clutch",
+              "badges": [],
+              "services": [
+                "Web Development",
+                "Web Design",
+                "Webflow Development",
+                "Web App Development",
+                "SEO",
+                "UI/UX Design"
+              ],
+              "industries": [
+                "Hospitality",
+                "Real Estate",
+                "Business Services",
+                "Consumer"
+              ],
+              "highlights": [
+                "Publishes its prices: most websites cost AED 60,000 to AED 150,000",
+                "Clients include Select Group, Rove Hotels and Shaza Hotels"
+              ],
+              "website_url": "",
+              "linkedin_url": "",
+              "clutch_url": "",
+              "designrush_url": "",
+              "scores": {},
+              "pricing_model": "Fee agreed per proposal"
+            },
+            {
+              "slug": "tequila",
+              "agency_title": "Tequila",
+              "rank": 8,
+              "logo": {
+                "initials": "T",
+                "url": "/logos/tequila.png"
+              },
+              "tagline": "Branding and web design company",
+              "description": "Branding and web company founded in 2021 and based in Business Bay, Dubai. Builds WordPress, custom and ecommerce websites, and offers hosting and maintenance. Clients shown on its site include VARA, Emaar, Americana Group and Banque Misr.",
+              "location": {
+                "city": "Dubai",
+                "state": "Dubai",
+                "country": "United Arab Emirates"
+              },
+              "team_size": "10 - 49",
+              "founded": 2021,
+              "min_project": "$5,000+",
+              "hourly_rate": "$150 - $199/hr",
+              "rating": 5.0,
+              "reviews": 9,
+              "rating_source": "Clutch",
+              "badges": [],
+              "services": [
+                "Web Development",
+                "WordPress Development",
+                "Ecommerce Development",
+                "Web Design",
+                "Branding",
+                "Website Maintenance"
+              ],
+              "industries": [
+                "Real Estate",
+                "Finance & Banking",
+                "Hospitality",
+                "Retail",
+                "Healthcare"
+              ],
+              "highlights": [
+                "Fixed-scope packages for startups and small businesses",
+                "Clients include VARA, Emaar, Americana Group and Banque Misr"
+              ],
+              "website_url": "",
+              "linkedin_url": "",
+              "clutch_url": "",
+              "designrush_url": "",
+              "scores": {},
+              "pricing_model": "Fixed packages or custom quote"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

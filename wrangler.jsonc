@@ -1,0 +1,21 @@
+// Cloudflare Workers settings. Build and deploy with `npm run deploy`,
+// or connect the GitHub repo in the Cloudflare dashboard (Workers Builds).
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "web-development-agencies-ae",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2025-09-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    {
+      // Must match "name" above.
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "web-development-agencies-ae"
+    }
+  ],
+  "observability": { "enabled": true }
+}

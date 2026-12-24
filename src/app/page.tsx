@@ -1,0 +1,105 @@
+import { pageMetadata } from "@/lib/metadata";
+import { faqs } from "@/lib/data/marketing";
+import { rankingYear, siteConfig } from "@/lib/data/site";
+import { getFeaturedListicleAgencies } from "@/lib/listicle";
+import { Hero } from "@/components/sections/hero";
+import { SpottedIn } from "@/components/sections/spotted-in";
+import { ComparisonTable } from "@/components/sections/comparison-table";
+import { TrackRecord } from "@/components/sections/track-record";
+import { Steps } from "@/components/sections/steps";
+import { FeaturedAgencies } from "@/components/sections/featured-agencies";
+import { HiringGuide } from "@/components/sections/hiring-guide";
+import { FAQ } from "@/components/sections/faq";
+
+export const metadata = pageMetadata({
+  title: `Top Web Development Agencies in the UAE (${rankingYear})`,
+  description: `Compare the top web development agencies in Dubai and the UAE for ${rankingYear} by Clutch rating, reviews, hourly rate and minimum project. No paid placement.`,
+  path: "/",
+  absoluteTitle: true,
+});
+
+/** "A, B, C and D" */
+function listNames(names: string[]): string {
+  if (names.length < 2) return names.join("");
+  return `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
+}
+
+export default function HomePage() {
+  const ranked = getFeaturedListicleAgencies(Number.MAX_SAFE_INTEGER);
+  const top = ranked.slice(0, 5).map((agency) => {
+    const city = agency.location.city || agency.location.country;
+    const detail = [city, agency.reviews ? `${agency.reviews} reviews` : ""].filter(Boolean).join(", ");
+    return detail ? `${agency.name} (${detail})` : agency.name;
+  });
+
+  // The first answer is built from the live ranking, so it never goes stale.
+  const homeFaqs = [
+    ...(top.length
+      ? [
+          {
+            question: `Which are the top web development agencies in the UAE in ${rankingYear}?`,
+            answer: `Listed by number of Clutch reviews, the first five are ${listNames(top)}. The comparison table on this page shows all ${ranked.length} agencies with their rating, reviews, hourly rate, minimum project and team size. The order reflects review volume, not a judgement of whose work is best, so check that an agency has built something like your project.`,
+          },
+        ]
+      : []),
+    ...faqs,
+  ];
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": `${siteConfig.url}/#website`,
+        name: siteConfig.name,
+        // Google picks the site name shown above the URL in search results from this.
+        alternateName: "webdevelopmentagencies",
+        url: siteConfig.url,
+        description: siteConfig.description,
+        publisher: { "@id": `${siteConfig.url}/#organization` },
+      },
+      {
+        "@type": "Organization",
+        "@id": `${siteConfig.url}/#organization`,
+        name: siteConfig.name,
+        url: siteConfig.url,
+        logo: `${siteConfig.url}/apple-icon`,
+      },
+      {
+        "@type": "ItemList",
+        name: `Top web development agencies in the UAE in ${rankingYear}`,
+        numberOfItems: ranked.length,
+        itemListElement: ranked.map((agency) => ({
+          "@type": "ListItem",
+          position: agency.rank,
+          name: agency.name,
+        })),
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: homeFaqs.map((faq) => ({
+          "@type": "Question",
+          name: faq.question,
+          acceptedAnswer: { "@type": "Answer", text: faq.answer },
+        })),
+      },
+    ],
+  };
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+      />
+      <Hero />
+      <FeaturedAgencies />
+      <ComparisonTable />
+      <TrackRecord />
+      <SpottedIn />
+      <Steps />
+      <HiringGuide />
+      <FAQ items={homeFaqs} />
+    </>
+  );
+}

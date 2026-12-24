@@ -1,0 +1,296 @@
+@import "tailwindcss";
+
+/* -------------------------------------------------------------------------- */
+/*  Design tokens                                                             */
+/* -------------------------------------------------------------------------- */
+
+:root {
+  color-scheme: light;
+
+  --background: oklch(1 0 0);
+  --foreground: #1a1a16;
+
+  --surface: #faf6ee;
+  --surface-2: #f3ecdf;
+  --elevated: oklch(1 0 0);
+
+  --muted: #f4eee3;
+  --muted-foreground: #66604f;
+
+  --border: #e7decd;
+  --border-strong: #d3c6ad;
+  /* Form-control boundary: 3:1 against background and surface (WCAG 1.4.11). */
+  --input: #8b8270;
+
+  /* Brand palette: Gulf palm green #0B4F43 carries the brand, desert gold
+     #D4A03A is reserved for the main call to action and takes dark text. */
+  --primary: #0b4f43;
+  --primary-foreground: #ffffff;
+
+  --cta: #d4a03a;
+  --cta-hover: #c48f28;
+  --cta-foreground: #1f1606;
+  /* Gold tag: dark bronze text on a pale sand fill. */
+  --cta-soft: #faf0d9;
+  --cta-soft-foreground: #7a4f08;
+
+  --accent: #0b4f43;
+  /* Text on a solid accent fill (9:1). Text on accent-soft uses accent-soft-foreground. */
+  --accent-foreground: #ffffff;
+  --accent-soft: #e3efea;
+  /* Text and icons on an accent-soft fill. */
+  --accent-soft-foreground: #0a4539;
+  --accent-strong: #073a31;
+
+  --brand: oklch(0.525 0.08 202);
+  --brand-soft: oklch(0.955 0.028 202);
+
+  --success: oklch(0.53 0.14 150);
+  --success-soft: oklch(0.958 0.04 150);
+
+  --danger: oklch(0.577 0.245 27.325);
+
+  --ring: #0b4f43;
+
+  /* Deep green band (home hero, hiring guide, banners). */
+  --ink: #07382f;
+  /* Gold accent text on the green band. */
+  --ink-accent: #ecc46c;
+
+  --radius: 0.875rem;
+
+  --shadow-soft: 0 1px 2px 0 rgb(48 34 8 / 0.04), 0 1px 3px 0 rgb(48 34 8 / 0.04);
+  --shadow-card: 0 1px 2px rgb(48 34 8 / 0.04), 0 12px 32px -12px rgb(48 34 8 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(48 34 8 / 0.05), 0 24px 48px -20px rgb(48 34 8 / 0.22);
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Theme mapping                                                             */
+/* -------------------------------------------------------------------------- */
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-elevated: var(--elevated);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-input: var(--input);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-cta: var(--cta);
+  --color-cta-hover: var(--cta-hover);
+  --color-cta-foreground: var(--cta-foreground);
+  --color-cta-soft: var(--cta-soft);
+  --color-cta-soft-foreground: var(--cta-soft-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-soft-foreground: var(--accent-soft-foreground);
+  --color-accent-strong: var(--accent-strong);
+  --color-brand: var(--brand);
+  --color-brand-soft: var(--brand-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-danger: var(--danger);
+  --color-ring: var(--ring);
+  --color-ink: var(--ink);
+  --color-ink-accent: var(--ink-accent);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-inter-tight), var(--font-inter), ui-sans-serif,
+    system-ui, sans-serif;
+  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, Cambria,
+    "Times New Roman", Times, serif;
+
+  /*
+   * Type scale. Tailwind's default steps are the scale: no arbitrary sizes.
+   *   Inter (body):          xs 12 · sm 14 · base 16 · lg 18 · xl 20
+   *   Inter Tight (display: headings, labels, buttons): xs 12 · lg 18 · 3xl 30 · 4xl 36 · 6xl 60
+   *   Instrument Serif (italic accent only, never body text)
+   * Letter-spacing by size: display (≥30px) -0.02em, body and small headings 0.
+   *
+   * One size per role, used everywhere:
+   *   Page title (h1)        text-4xl sm:text-6xl, bold
+   *   Section heading (h2)   text-3xl sm:text-4xl, bold
+   *   Block heading          text-xl, semibold   (e.g. "About", "Highlights")
+   *   Panel / card title     text-lg, semibold
+   *   Lead paragraph         text-lg
+   *   Reading text           text-base           (descriptions, FAQ answers)
+   *   Card text, table cell  text-sm
+   *   Meta, chips, labels    text-xs
+   *   Buttons and text links font-display, semibold
+   */
+  --tracking-display: -0.02em;
+
+  /* One easing for every CSS transition: the same curve Motion uses. */
+  --default-transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 0.25rem);
+  --radius-2xl: calc(var(--radius) + 0.625rem);
+  --radius-3xl: calc(var(--radius) + 1.125rem);
+
+  --shadow-soft: var(--shadow-soft);
+  --shadow-card: var(--shadow-card);
+  --shadow-lift: var(--shadow-lift);
+
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Base                                                                      */
+/* -------------------------------------------------------------------------- */
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a {
+    text-underline-position: from-font;
+    text-decoration-thickness: from-font;
+  }
+
+  /* Icon strokes: 1.5px rendered at every icon size, so weight matches text. */
+  .lucide {
+    stroke-width: 1.5;
+    flex-shrink: 0;
+  }
+  .lucide * {
+    vector-effect: non-scaling-stroke;
+  }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--accent) 32%, transparent);
+    color: var(--foreground);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: color-mix(in oklab, var(--muted-foreground) 30%, transparent);
+    border-radius: 999px;
+    border: 3px solid var(--background);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: color-mix(in oklab, var(--muted-foreground) 55%, transparent);
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Utilities                                                                 */
+/* -------------------------------------------------------------------------- */
+
+/* Eyebrows and uppercase labels: Inter Tight 12px. */
+@utility text-overline {
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+@utility grid-pattern {
+  background-image: linear-gradient(
+      to right,
+      color-mix(in oklab, var(--foreground) 6%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in oklab, var(--foreground) 6%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 56px 56px;
+}
+
+@utility mask-fade-b {
+  --mask-b: linear-gradient(to bottom, black 55%, transparent 100%);
+  -webkit-mask-image: var(--mask-b);
+  mask-image: var(--mask-b);
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Star pattern: a slow drift and breath, compositor-only (transform +
+   opacity). Off for anyone who prefers reduced motion. */
+@keyframes pattern-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: translate3d(-1.25rem, 0.75rem, 0) scale(1.03);
+    opacity: 0.7;
+  }
+}
+
+.pattern-float {
+  transform-origin: 80% 20%;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pattern-float {
+    animation: pattern-float 16s ease-in-out infinite;
+  }
+}
