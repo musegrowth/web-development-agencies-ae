@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowDown } from "lucide-react";
 
 import { serviceHref } from "@/lib/directory";
 import { cityPages, getListicle } from "@/lib/listicle";
@@ -72,10 +72,11 @@ export function TopList() {
 
       <div className="mt-4 flex flex-wrap items-center justify-center gap-2 sm:mt-7 sm:gap-3">
         <Button asChild>
-          <Link href={serviceHref(RANKING_SLUG)}>
+          {/* The comparison table further down this page. */}
+          <a href="#compare">
             See all {agencies.length}
-            <ArrowRight aria-hidden />
-          </Link>
+            <ArrowDown aria-hidden />
+          </a>
         </Button>
         {cities.map(({ city }) => (
           <Button key={city.slug} asChild variant="outline-light" className="max-sm:px-4">
