@@ -37,7 +37,7 @@ export function Hero() {
           >
             {/* Two fixed lines from `sm` up; on phones each group wraps as a unit. */}
             <span className="block">
-              Find Top{" "}
+              Find the Top{" "}
               <span className="relative inline-block whitespace-nowrap">
                 <span className="font-serif font-normal italic tracking-normal">
                   Web Development
