@@ -10,7 +10,7 @@ import { Reveal } from "@/components/ui/reveal";
 export const metadata = pageMetadata({
   title: "Contact Us",
   description:
-    "Talk to the editors at Web Development Agencies AE. Questions about hiring a web development agency, listings, or our ranking method get a reply within one business day.",
+    "Ask our editors about hiring a web development agency in UAE, a listing, or how the ranking works. You get a reply within one business day.",
   path: "/contact",
   noindex: true,
 });

@@ -10,6 +10,9 @@ export const shareImage = {
   alt: `${siteConfig.name}: ${siteConfig.tagline}`,
 } as const;
 
+/** Google cuts titles at roughly this many characters. */
+const TITLE_LIMIT = 60;
+
 /**
  * Title, description, canonical and social tags for one page. Every page needs
  * its own Open Graph and Twitter tags: Next.js copies the root layout's tags to
@@ -22,25 +25,27 @@ export function pageMetadata({
   absoluteTitle = false,
   noindex = false,
 }: {
-  /** Page title. The " | site name" suffix is added unless `absoluteTitle`. */
+  /** Page title. The " | site name" suffix is added when the result stays within `TITLE_LIMIT`. */
   title: string;
   description: string;
   /** Route path, e.g. "/agencies/musemind". Resolved against the site URL. */
   path: string;
+  /** Never add the site name. */
   absoluteTitle?: boolean;
   /** Keep the page out of search results; its links are still followed. */
   noindex?: boolean;
 }): Metadata {
-  const fullTitle = absoluteTitle ? title : `${title} | ${siteConfig.name}`;
+  const branded = `${title} | ${siteConfig.name}`;
+  const fullTitle = absoluteTitle || branded.length > TITLE_LIMIT ? title : branded;
 
   return {
-    title: absoluteTitle ? { absolute: title } : title,
+    title: { absolute: fullTitle },
     description,
     alternates: { canonical: path },
     ...(noindex ? { robots: { index: false, follow: true } } : {}),
     openGraph: {
       type: "website",
-      locale: "en_US",
+      locale: "en_GB",
       siteName: siteConfig.name,
       url: path,
       title: fullTitle,

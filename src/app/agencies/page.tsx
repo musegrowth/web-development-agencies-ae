@@ -9,7 +9,7 @@ export const metadata = pageMetadata({
   title: "All Web Development Agencies in UAE: Compare and Filter",
   absoluteTitle: true,
   description:
-    "Every UAE web development agency we list, highest score first. Filter by service, industry, team size and emirate, then open any agency's profile.",
+    "See every web development agency we list in UAE, highest score first. Filter by service, industry, team size or emirate, then compare rates and reviews.",
   path: "/agencies",
 });
 

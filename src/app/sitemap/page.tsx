@@ -7,8 +7,7 @@ import { cityPages, publishedListicleSlugs } from "@/lib/listicle";
 
 export const metadata = pageMetadata({
   title: "Sitemap",
-  description:
-    "Every page on Web Development Agencies AE in one list: the home page, the full agency ranking, all 14 web development services, and how we rank.",
+  description: `Every page on Web Development Agencies AE in one list: the UAE, Dubai and Abu Dhabi rankings, ${categories.length} web development services, and how we score.`,
   path: "/sitemap",
 });
 

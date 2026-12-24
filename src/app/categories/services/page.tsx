@@ -8,9 +8,9 @@ import { PageHeader } from "@/components/layout/page-header";
 import { Container, Section } from "@/components/ui/container";
 
 export const metadata = pageMetadata({
-  title: "Web Development Agencies by Service",
+  title: "Web Development Agencies in UAE by Service",
   description:
-    "Every web development service in the directory, from Shopify and WordPress sites to Laravel and React web apps.",
+    "Find a UAE agency by service: ecommerce, Shopify, WordPress, Webflow, Laravel, React or SaaS. Web development is ranked now, with other lists in progress.",
   path: "/categories/services",
 });
 

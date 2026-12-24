@@ -2,6 +2,7 @@ import * as React from "react";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 
+import { siteConfig } from "@/lib/data/site";
 import { cn } from "@/lib/utils";
 import { Container } from "@/components/ui/container";
 
@@ -29,6 +30,20 @@ export function PageHeader({
   compact = false,
   className,
 }: PageHeaderProps) {
+  // The same trail as the visible one, so Google can show it above the result.
+  const trail = breadcrumbs?.length
+    ? {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: breadcrumbs.map((crumb, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          name: crumb.label,
+          ...(crumb.href ? { item: `${siteConfig.url}${crumb.href}` } : {}),
+        })),
+      }
+    : undefined;
+
   return (
     <section
       className={cn(
@@ -37,6 +52,12 @@ export function PageHeader({
         className,
       )}
     >
+      {trail ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(trail).replace(/</g, "\\u003c") }}
+        />
+      ) : null}
       <Container size="wide">
         {breadcrumbs?.length ? (
           <nav aria-label="Breadcrumb" className={compact ? "mb-3 sm:mb-4" : "mb-6"}>

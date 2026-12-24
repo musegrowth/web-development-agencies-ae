@@ -19,9 +19,9 @@ import { SectionHeading } from "@/components/ui/section-heading";
 import { Reveal, Stagger, StaggerItem } from "@/components/ui/reveal";
 
 export const metadata = pageMetadata({
-  title: "List Your Agency",
+  title: "List Your Web Development Agency in UAE for Free",
   description:
-    "Apply to list your UAE web development agency. Listing is free, an editor reviews every application, and positions are not for sale.",
+    "Apply to list your web development agency in our UAE directory. Listing is free, an editor reviews every application, and positions are not for sale.",
   path: "/list-your-agency",
 });
 

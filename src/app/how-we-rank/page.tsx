@@ -15,9 +15,9 @@ import { PageHeader } from "@/components/layout/page-header";
 import { Container } from "@/components/ui/container";
 
 export const metadata = pageMetadata({
-  title: "How We Score Web Development Agencies",
+  title: "How We Score Web Development Agencies in UAE",
   description:
-    "The twenty things we check for every web development agency in UAE, what earns full points, and one agency’s score worked out line by line.",
+    "See the twenty checks behind every web development agency score in UAE, what earns full points, and one agency’s total worked out line by line.",
   path: "/how-we-rank",
 });
 

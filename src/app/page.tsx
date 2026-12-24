@@ -11,9 +11,11 @@ import { FeaturedAgencies } from "@/components/sections/featured-agencies";
 import { HiringGuide } from "@/components/sections/hiring-guide";
 import { FAQ } from "@/components/sections/faq";
 
+const listed = getFeaturedListicleAgencies(Number.MAX_SAFE_INTEGER).length;
+
 export const metadata = pageMetadata({
   title: `Top Web Development Agencies in UAE ${rankingYear}`,
-  description: `Compare the top web development agencies in UAE for ${rankingYear}, from Dubai to Abu Dhabi, scored on design taste, process, results and team depth. No paid placement.`,
+  description: `Compare the top web development agencies in UAE for ${rankingYear}. See scores, hourly rates and Clutch reviews for ${listed} teams in Dubai and Abu Dhabi. No paid places.`,
   path: "/",
   absoluteTitle: true,
 });

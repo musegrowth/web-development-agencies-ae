@@ -64,7 +64,7 @@ function placeholderListicle(slug: string): Listicle | undefined {
       name: category.name,
       flag: "published",
       meta_title: `${category.name} Agencies in UAE ${rankingYear}`,
-      meta_description: `${category.description} This list is in progress.`,
+      meta_description: `${category.description} UAE list in progress, so start with our ${bySlug.get("web-development")?.agencies.length ?? 0} ranked agencies.`,
       heading: `${category.name} Agencies in UAE ${rankingYear}`,
       description: category.description,
     },

@@ -36,7 +36,7 @@ const serif = Instrument_Serif({
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} | ${siteConfig.tagline}`,
+    default: siteConfig.tagline,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
   // `pageMetadata`, so no page shares the home page's title or URL.
   openGraph: {
     type: "website",
-    locale: "en_US",
+    locale: "en_GB",
     siteName: siteConfig.name,
     title: `${siteConfig.name} | ${siteConfig.tagline}`,
     description: siteConfig.description,
@@ -66,7 +66,14 @@ export const metadata: Metadata = {
     description: siteConfig.description,
     images: [{ url: shareImage.url, alt: shareImage.alt }],
   },
-  robots: { index: true, follow: true },
+  // Let Google show full-length snippets and large image previews.
+  robots: {
+    index: true,
+    follow: true,
+    "max-snippet": -1,
+    "max-image-preview": "large",
+    "max-video-preview": -1,
+  },
 };
 
 export const viewport: Viewport = {

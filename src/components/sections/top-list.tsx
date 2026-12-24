@@ -57,12 +57,6 @@ export function TopList() {
                     {agency.scores.total.toFixed(1)}
                     <span className="text-xs font-medium text-white/70 md:text-sm">/10</span>
                   </span>
-                  <span aria-hidden className="mt-3 hidden h-1 overflow-hidden rounded-full bg-white/15 md:block">
-                    <span
-                      className="block h-full rounded-full bg-accent"
-                      style={{ width: `${agency.scores.total * 10}%` }}
-                    />
-                  </span>
                 </span>
               ) : null}
             </Link>

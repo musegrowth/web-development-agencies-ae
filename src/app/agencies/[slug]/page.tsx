@@ -37,9 +37,18 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!profile) return { title: "Agency not found" };
 
   const { agency } = profile;
+  const kind = agency.tagline ? agency.tagline.charAt(0).toLowerCase() + agency.tagline.slice(1) : "web development agency";
+  const facts = [
+    agency.rating !== undefined
+      ? `a ${agency.rating.toFixed(1)} Clutch rating${agency.reviews ? ` from ${agency.reviews} reviews` : ""}`
+      : "",
+    agency.teamSize ? `a team of ${agency.teamSize}` : "",
+  ].filter(Boolean);
+  const factLine = facts.join(" and ");
+
   return pageMetadata({
     title: `${agency.name}: UAE Web Development Agency Profile`,
-    description: [agency.tagline, agency.description].filter(Boolean).join(". ").slice(0, 300),
+    description: `${agency.name} is a ${kind} in ${agency.location.city || "UAE"}${factLine ? `, with ${factLine}` : ""}. See services and clients.`,
     path: `/agencies/${agency.slug}`,
     noindex: true,
     absoluteTitle: true,

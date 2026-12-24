@@ -12,9 +12,8 @@ import { Button } from "@/components/ui/button";
 import { Container, Section } from "@/components/ui/container";
 
 export const metadata = pageMetadata({
-  title: "Web Development Agency Categories",
-  description:
-    "Every web development service on one page: browse by group, open a service’s agencies, or jump straight to an agency.",
+  title: "Web Development Services in UAE: Browse by Category",
+  description: `Browse ${categories.length} web development services in UAE, from company websites and Shopify stores to SaaS and Laravel, or find an agency by name from A to Z.`,
   path: "/categories",
 });
 
