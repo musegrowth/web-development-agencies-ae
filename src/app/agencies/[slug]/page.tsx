@@ -14,7 +14,6 @@ import {
 
 import { siteConfig } from "@/lib/data/site";
 import { pageMetadata } from "@/lib/metadata";
-import { serviceHref } from "@/lib/directory";
 import {
   agencyProfileSlugs,
   getAgencyProfile,
@@ -88,7 +87,7 @@ export default async function AgencyPage({ params }: PageProps) {
   ].filter(Boolean);
   const lead = [
     best
-      ? `${agency.name} is ranked #${best.rank} of ${best.total} in our ${best.name} ranking.`
+      ? `${agency.name} is ranked #${best.rank} of ${best.total} agencies for ${best.name}.`
       : "",
     facts.length
       ? `It ${facts.length > 1 ? `${facts.slice(0, -1).join(", ")} and ${facts[facts.length - 1]}` : facts[0]}.`
@@ -289,9 +288,9 @@ export default async function AgencyPage({ params }: PageProps) {
                   </h2>
                   <ul className="mt-4 flex flex-col divide-y divide-border">
                     {placements.map((placement) => (
-                      <li key={placement.slug}>
+                      <li key={placement.href}>
                         <Link
-                          href={serviceHref(placement.slug)}
+                          href={placement.href}
                           className="group flex items-center gap-3 py-3 first:pt-0"
                         >
                           <span className="font-display text-2xl font-bold tabular-nums text-accent">

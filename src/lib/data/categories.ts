@@ -41,7 +41,7 @@ export const categories: Category[] = [
     icon: Code2,
     description:
       "Websites and web platforms planned, built and launched, from front-end code to CMS setup and hosting.",
-    agencies: 8,
+    agencies: 12,
   },
   {
     slug: "custom-website-development",

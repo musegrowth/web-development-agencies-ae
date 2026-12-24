@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-import { siteConfig } from "@/lib/data/site";
+import { rankingYear, siteConfig } from "@/lib/data/site";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
@@ -62,7 +62,7 @@ export default function OpengraphImage() {
               maxWidth: 980,
             }}
           >
-            Top web development agencies in UAE
+            {`Top Web Development Agencies in UAE ${rankingYear}`}
           </div>
           <div style={{ width: 220, height: 10, borderRadius: 5, background: RED, marginTop: 28 }} />
           <div style={{ display: "flex", fontSize: 30, marginTop: 32, color: "rgba(255,255,255,0.88)" }}>

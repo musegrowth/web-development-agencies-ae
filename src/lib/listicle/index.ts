@@ -2,8 +2,9 @@ import listicleFile from "@/data/listicles.json";
 
 import { slugify } from "@/lib/utils";
 import { categories } from "@/lib/data/categories";
+import { cities, getCity, type City } from "@/lib/data/cities";
 import { rankingYear } from "@/lib/data/site";
-import { normalizeListicle } from "./normalize";
+import { normalizeListicle, refineListicle } from "./normalize";
 import type {
   Listicle,
   ListicleAgency,
@@ -62,9 +63,9 @@ function placeholderListicle(slug: string): Listicle | undefined {
       slug: category.slug,
       name: category.name,
       flag: "published",
-      meta_title: `${category.name} Agencies in UAE (${rankingYear})`,
+      meta_title: `${category.name} Agencies in UAE ${rankingYear}`,
       meta_description: `${category.description} This list is in progress.`,
-      heading: `${category.name} Agencies in UAE (${rankingYear})`,
+      heading: `${category.name} Agencies in UAE ${rankingYear}`,
       description: category.description,
     },
     defaults,
@@ -89,6 +90,86 @@ export function publishedListicleSlugs(): string[] {
   return Array.from(slugs);
 }
 
+/** Public path of a ranking: /categories/<service>, plus /<city> on a city page. */
+export function listiclePath(listicle: Listicle): string {
+  const base = `/categories/${listicle.slug}`;
+  return listicle.city ? `${base}/${listicle.city.slug}` : base;
+}
+
+const inCity = (listicle: Listicle, city: City) =>
+  listicle.agencies.filter((agency) => agency.location.city === city.name);
+
+/** Every city page that has agencies to show. City pages exist for web development only. */
+export function cityPages(): { slug: string; city: City; count: number }[] {
+  const listicle = getListicle("web-development");
+  if (!listicle) return [];
+  return cities
+    .map((city) => ({ slug: listicle.slug, city, count: inCity(listicle, city).length }))
+    .filter((page) => page.count > 0);
+}
+
+/** Lowest to highest dollar figure in the given fields, as "$25 to $199". Empty when there are none. */
+function dollarSpan(values: (string | undefined)[]): string {
+  const figures = values.flatMap((value) =>
+    (value?.match(/\d[\d,]*/g) ?? []).map((figure) => Number(figure.replace(/,/g, ""))),
+  );
+  if (figures.length === 0) return "";
+  const low = `$${Math.min(...figures).toLocaleString("en-US")}`;
+  const high = `$${Math.max(...figures).toLocaleString("en-US")}`;
+  return low === high ? low : `${low} to ${high}`;
+}
+
+function cityFaqs(city: City, agencies: ListicleAgency[]): Listicle["faqs"] {
+  const names = agencies.slice(0, 3).map((agency) => agency.name);
+  const top =
+    names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}` : names[0];
+  const rates = dollarSpan(agencies.map((agency) => agency.hourlyRate));
+  const minimums = dollarSpan(agencies.map((agency) => agency.minProject));
+
+  return [
+    {
+      question: `Which are the top web development agencies in ${city.name}?`,
+      answer: `${top} lead our ${rankingYear} list of ${agencies.length} agencies based in ${city.name}. The order comes from the average of four scores out of 10: design taste, process, results and team depth.`,
+    },
+    ...(rates && minimums
+      ? [
+          {
+            question: `How much does a web development agency in ${city.name} cost?`,
+            answer: `On Clutch, agencies on this page list hourly rates from ${rates} and minimum projects from ${minimums}, in US dollars. Those are starting points, so ask for a written quote against your own scope.`,
+          },
+        ]
+      : []),
+    ...(city.faqs ?? []),
+  ];
+}
+
+/** The UAE ranking narrowed to one city and numbered from 1. Scores are unchanged. */
+export function getCityListicle(slug: string, citySlug: string): Listicle | undefined {
+  const city = getCity(citySlug);
+  const listicle = getListicle(slug);
+  if (!city || !listicle || !cityPages().some((p) => p.slug === slug && p.city === city)) {
+    return undefined;
+  }
+
+  const agencies = inCity(listicle, city).map((agency, index) => ({ ...agency, rank: index + 1 }));
+  const heading = `Top ${listicle.name} Agencies in ${city.name} ${rankingYear}`;
+
+  return refineListicle(listicle, agencies, defaults.lists, {
+    city: { slug: city.slug, name: city.name },
+    heading,
+    metaTitle: heading,
+    metaDescription: `Compare ${agencies.length} web development agencies based in ${city.name}, scored on design taste, process, results and team depth. See rates, team sizes and clients.`,
+    subheading: `${agencies.length} agencies based in ${city.name} that build websites, online stores and web apps, scored on design taste, process, results and team depth.`,
+    description: `Web development agencies based in ${city.name}.`,
+    readme: city.readme,
+    faqs: cityFaqs(city, agencies),
+    summarizePrompt: listicle.summarizePrompt.replace(
+      "which UAE web development agencies are listed",
+      `which ${city.name} web development agencies are listed`,
+    ),
+  });
+}
+
 /**
  * Agencies for the home page: the top-ranked entries across every published
  * listicle, best rank first, each agency once.
@@ -107,14 +188,14 @@ export function getFeaturedListicleAgencies(limit = 6): ListicleAgency[] {
 }
 
 type AgencyPlacement = {
-  slug: string;
+  href: string;
   name: string;
   rank: number;
   total: number;
 };
 
 /**
- * One agency and every published ranking it appears in, best rank first.
+ * One agency and every published ranking it appears in: UAE first, then its city.
  * The agency data comes from its best-ranked entry.
  */
 export function getAgencyProfile(
@@ -128,8 +209,8 @@ export function getAgencyProfile(
     const entry = listicle?.agencies.find((item) => item.slug === slug);
     if (!listicle || !entry) continue;
     placements.push({
-      slug: listicle.slug,
-      name: listicle.name,
+      href: listiclePath(listicle),
+      name: `${listicle.name} in UAE`,
       rank: entry.rank,
       total: listicle.agencies.length,
     });
@@ -137,7 +218,22 @@ export function getAgencyProfile(
   }
 
   if (!agency) return undefined;
-  return { agency, placements: placements.sort((a, b) => a.rank - b.rank) };
+  placements.sort((a, b) => a.rank - b.rank);
+
+  // City positions come after the UAE ones, so the profile leads with the full ranking.
+  for (const page of cityPages()) {
+    const listicle = getCityListicle(page.slug, page.city.slug);
+    const entry = listicle?.agencies.find((item) => item.slug === slug);
+    if (!listicle || !entry) continue;
+    placements.push({
+      href: listiclePath(listicle),
+      name: `${listicle.name} in ${page.city.name}`,
+      rank: entry.rank,
+      total: listicle.agencies.length,
+    });
+  }
+
+  return { agency, placements };
 }
 
 /** Slugs of every agency that has a profile page. */

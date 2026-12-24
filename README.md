@@ -5,6 +5,17 @@ A directory of web development agencies based in UAE, for companies hiring a web
 Agencies are ranked by total score. The points behind every score are in `docs/scoring-2026-12.md`; the method is on
 `/how-we-rank`. When you re-score, update `scores` and `rank` together in `src/data/listicles.json`.
 
+## City pages
+
+City pages reuse the UAE ranking: they keep the agencies whose `location.city` matches and number them from 1.
+To add a city:
+
+1. Add its agencies to `src/data/listicles.json`, scored and ranked with the others.
+2. Add `{ slug, name }` to `src/lib/data/cities.ts`, with optional `readme` and `faqs`.
+3. Add a link to the Browse column of `footerNav` in `src/lib/data/site.ts`.
+
+The page, both sitemaps, site search and the city buttons then pick it up.
+
 ## Commands
 
 ```bash
@@ -30,6 +41,7 @@ Fonts: Inter (body), Inter Tight (headings and buttons), Instrument Serif (itali
 | `/` | Home |
 | `/categories`, `/categories/services` | Category groups, and every service |
 | `/categories/[slug]` | One service: its ranking, or "Ranking in progress" |
+| `/categories/web-development/[city]` | One city's ranking (Dubai, Abu Dhabi) |
 | `/agencies` | Every agency, with search and filters (`?q=` pre-fills the search) |
 | `/agencies/[slug]` | One agency's profile |
 | `/how-we-rank` | Ranking method |

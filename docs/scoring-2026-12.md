@@ -17,6 +17,10 @@ Team 50+ = 2, 10+ = 1. Years 10+ = 2, 5+ = 1.5, fewer = 1. "0" means not found o
 | Blue Beetle | 1.5 | 1.5 | 1.5 | 1.5 | 1.5 | 7.5 |
 | Digital Gravity | 1 | 1.5 | 1 | 1 | 1 | 5.5 |
 | Tequila | 1 | 1.5 | 1 | 1.5 | 1.5 | 6.5 |
+| Projecx | 1.5 | 2 | 1.5 | 2 | 2 | 9 |
+| Digitance Pro | 1.5 | 2 | 1.5 | 1.5 | 2 | 8.5 |
+| MMB Technology | 1 | 1 | 1.5 | 1 | 1.5 | 6 |
+| OrientMCT | 1 | 1 | 1 | 1 | 0 | 4 |
 
 ## Process
 
@@ -30,6 +34,10 @@ Team 50+ = 2, 10+ = 1. Years 10+ = 2, 5+ = 1.5, fewer = 1. "0" means not found o
 | Blue Beetle | 2 | 2 | 2 | 0 | 2 | 8 |
 | Digital Gravity | 2 | 2 | 1 | 1 | 2 | 8 |
 | Tequila | 0 | 1 | 1 | 0 | 2 | 4 |
+| Projecx | 2 | 2 | 1 | 0 | 2 | 7 |
+| Digitance Pro | 2 | 2 | 2 | 1 | 2 | 9 |
+| MMB Technology | 1 | 1 | 1 | 0 | 2 | 5 |
+| OrientMCT | 1 | 0 | 2 | 0 | 2 | 5 |
 
 ## Results
 
@@ -43,6 +51,10 @@ Team 50+ = 2, 10+ = 1. Years 10+ = 2, 5+ = 1.5, fewer = 1. "0" means not found o
 | Blue Beetle | 2 | 1 | 2 | 2 | 0 | 7 |
 | Digital Gravity | 2 | 1 | 2 | 2 | 0 | 7 |
 | Tequila | 2 | 0.5 | 2 | 2 | 0 | 6.5 |
+| Projecx | 0 | 0 | 2 | 2 | 2 | 6 |
+| Digitance Pro | 0 | 0 | 2 | 2 | 0 | 4 |
+| MMB Technology | 0 | 0 | 1 | 2 | 0 | 3 |
+| OrientMCT | 0 | 0 | 2 | 1 | 0 | 3 |
 
 ## Team depth
 
@@ -56,5 +68,18 @@ Team 50+ = 2, 10+ = 1. Years 10+ = 2, 5+ = 1.5, fewer = 1. "0" means not found o
 | Blue Beetle | 1 | 2 | 1 | 2 | 1 | 7 |
 | Digital Gravity | 2 | 2 | 1 | 0 | 2 | 7 |
 | Tequila | 1 | 1.5 | 1 | 1 | 2 | 6.5 |
+| Projecx | 2 | 1.5 | 2 | 0 | 2 | 7.5 |
+| Digitance Pro | 1 | 1.5 | 1 | 0 | 1 | 4.5 |
+| MMB Technology | 2 | 2 | 2 | 2 | 2 | 10 |
+| OrientMCT | 1 | 2 | 2 | 0 | 2 | 7 |
 
-Lighthouse accessibility: Musemind 100, Shakuro 97, CodeFulcrum 95, Blue Beetle 93, Tequila 93, Blink22 89, Lumitech 88, Digital Gravity 86.
+Lighthouse accessibility: Musemind 100, Shakuro 97, CodeFulcrum 95, Blue Beetle 93, Tequila 93, Blink22 89, Lumitech 88, Digital Gravity 86, Projecx 95, Digitance Pro 95, MMB Technology 90, OrientMCT 81.
+
+## Abu Dhabi notes
+
+None of the four had a Clutch review in December 2026, so rating and reviews score 0.
+Listed because both Clutch and the agency's own site give Abu Dhabi as the base. Left out: Synergy Labs, CSSChopper,
+Augmex and Sonoma Infotech (their sites show no Abu Dhabi office), NatWeb Solutions (its listed site now belongs to an
+individual) and Techsaga (site did not load).
+MMB Technology names projects but not clients (1 point). Digitance Pro gives the city but no street address (1 point).
+OrientMCT describes two projects on its home page, but its case studies page is placeholder text (1 point).

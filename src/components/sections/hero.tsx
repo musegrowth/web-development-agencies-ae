@@ -38,7 +38,7 @@ export function Hero() {
             Top{" "}
             <span className="relative inline-block">
               <span className="font-serif font-normal italic tracking-normal">
-                web development
+                Web Development
               </span>
               <svg
                 aria-hidden
@@ -58,7 +58,7 @@ export function Hero() {
                 />
               </svg>
             </span>{" "}
-            agencies in UAE, {rankingYear}
+            Agencies in UAE {rankingYear}
           </motion.h1>
 
           <motion.p
@@ -67,7 +67,7 @@ export function Hero() {
           >
             Every agency here is scored on the same four pillars: design taste,
             process, results and team depth. Use the scores to shortlist the
-            Dubai-based teams that fit your project.
+            Dubai and Abu Dhabi teams that fit your project.
           </motion.p>
         </motion.div>
       </Container>

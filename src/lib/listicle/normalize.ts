@@ -16,6 +16,7 @@ import type {
   RawScores,
   RawList,
   RawLocation,
+  RawReadme,
   RawSubCategory,
   TeamSizeBucket,
 } from "./types";
@@ -347,6 +348,23 @@ export function normalizeListicle(
       sub.summarize_prompt?.trim() ||
       defaults?.summarize_prompt?.trim() ||
       DEFAULT_SUMMARIZE_PROMPT,
+    agencies,
+    facets: buildFacets(agencies),
+  };
+}
+
+/** The same ranking with fewer agencies and its own copy. Tabs and filter counts are rebuilt. */
+export function refineListicle(
+  listicle: Listicle,
+  agencies: ListicleAgency[],
+  lists: RawList[] | undefined,
+  copy: Partial<Omit<Listicle, "agencies" | "facets" | "lists" | "readme">> & { readme?: RawReadme },
+): Listicle {
+  return {
+    ...listicle,
+    ...copy,
+    readme: copy.readme ? { ...copy.readme, sections: copy.readme.sections ?? [] } : undefined,
+    lists: normalizeLists(lists, agencies.length),
     agencies,
     facets: buildFacets(agencies),
   };

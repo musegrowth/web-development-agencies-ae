@@ -1,6 +1,7 @@
 import { siteConfig } from "@/lib/data/site";
 import { methodologyUpdated } from "@/lib/data/methodology";
 import {
+  cityPages,
   listicleDataUpdated,
   listicleUpdated,
   publishedListicleSlugs,
@@ -27,6 +28,10 @@ export function sitemapEntries(): { url: string; lastModified?: Date }[] {
     { route: "/sitemap" },
     ...publishedListicleSlugs().map((slug) => ({
       route: `/categories/${slug}`,
+      updated: listicleUpdated(slug),
+    })),
+    ...cityPages().map(({ slug, city }) => ({
+      route: `/categories/${slug}/${city.slug}`,
       updated: listicleUpdated(slug),
     })),
   ];

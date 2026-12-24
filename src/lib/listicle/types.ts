@@ -213,6 +213,8 @@ export type ListicleList = {
 };
 
 export type Listicle = {
+  /** Set on city pages only: the ranking narrowed to one city. */
+  city?: { slug: string; name: string };
   categorySlug: string;
   categoryName: string;
   slug: string;

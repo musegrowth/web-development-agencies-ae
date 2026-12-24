@@ -12,8 +12,8 @@ import { HiringGuide } from "@/components/sections/hiring-guide";
 import { FAQ } from "@/components/sections/faq";
 
 export const metadata = pageMetadata({
-  title: `Top Web Development Agencies in UAE (${rankingYear})`,
-  description: `Compare the top web development agencies in Dubai and UAE for ${rankingYear}, scored on design taste, process, results and team depth. No paid placement.`,
+  title: `Top Web Development Agencies in UAE ${rankingYear}`,
+  description: `Compare the top web development agencies in UAE for ${rankingYear}, from Dubai to Abu Dhabi, scored on design taste, process, results and team depth. No paid placement.`,
   path: "/",
   absoluteTitle: true,
 });
@@ -37,7 +37,7 @@ export default function HomePage() {
     ...(top.length
       ? [
           {
-            question: `Which are the top web development agencies in UAE in ${rankingYear}?`,
+            question: `Which are the top web development agencies in UAE?`,
             answer: `Our ${rankingYear} ranking is led by ${listNames(top)}. Each total is the average of four scores out of 10: design taste, process, results and team depth. The comparison table on this page shows every score for all ${ranked.length} agencies. The scores measure published evidence, so also check that an agency has built something like your project.`,
           },
         ]
@@ -67,7 +67,7 @@ export default function HomePage() {
       },
       {
         "@type": "ItemList",
-        name: `Top web development agencies in UAE in ${rankingYear}`,
+        name: `Top Web Development Agencies in UAE ${rankingYear}`,
         numberOfItems: ranked.length,
         itemListElement: ranked.map((agency) => ({
           "@type": "ListItem",

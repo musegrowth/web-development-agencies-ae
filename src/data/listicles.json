@@ -37,11 +37,11 @@
           "slug": "web-development",
           "name": "Web Development",
           "flag": "featured",
-          "meta_title": "Top Web Development Agencies in UAE (2027)",
-          "meta_description": "Compare the top web development agencies in UAE for 2027, scored on design taste, process, results and team depth. No paid placement.",
-          "heading": "Top Web Development Agencies in UAE in 2027",
-          "subheading": "Dubai-based agencies that build websites, online stores and web apps, scored on design taste, process, results and team depth.",
-          "description": "Web development agencies plan, build and maintain websites and web applications. Every agency here lists Dubai as its base and web development as a service on Clutch.",
+          "meta_title": "Top Web Development Agencies in UAE 2027",
+          "meta_description": "Compare the top web development agencies in UAE for 2027, based in Dubai and Abu Dhabi. Scored on design taste, process, results and team depth.",
+          "heading": "Top Web Development Agencies in UAE 2027",
+          "subheading": "Agencies in Dubai and Abu Dhabi that build websites, online stores and web apps, scored on design taste, process, results and team depth.",
+          "description": "Web development agencies plan, build and maintain websites and web applications. Every agency here lists Dubai or Abu Dhabi as a base and web development as a service on Clutch.",
           "readme": {
             "title": "About web development agencies in UAE",
             "summary": "A web development agency turns a design or a brief into a working website, store or web app, then keeps it running. In UAE that often includes an Arabic version, local payment methods and hosting inside the country.",
@@ -204,7 +204,8 @@
                 "process": 10,
                 "results": 8,
                 "team_depth": 9.5
-              }
+              },
+              "pricing_model": "Fee agreed per proposal"
             },
             {
               "slug": "blink22",
@@ -417,9 +418,58 @@
               "pricing_model": "Fee agreed per proposal"
             },
             {
+              "slug": "projecx",
+              "agency_title": "Projecx",
+              "rank": 7,
+              "logo": {
+                "initials": "P",
+                "url": "/logos/projecx.png"
+              },
+              "tagline": "Software and web development company",
+              "description": "Software company founded in 2019 with its head office on Al Reem Island, Abu Dhabi, and teams in Cairo and Toronto. Builds websites, internal platforms and AI tools for government bodies and property companies. Clients shown on its site include ADREC, Hub71, Coro Group and Cloud Pulse.",
+              "location": {
+                "city": "Abu Dhabi",
+                "state": "Abu Dhabi",
+                "country": "United Arab Emirates"
+              },
+              "team_size": "50 - 249",
+              "founded": 2019,
+              "min_project": "$1,000+",
+              "hourly_rate": "$50 - $99/hr",
+              "badges": [],
+              "services": [
+                "Web Development",
+                "Web App Development",
+                "Custom Software Development",
+                "UI/UX Design",
+                "AI Development"
+              ],
+              "industries": [
+                "Government",
+                "Real Estate",
+                "Retail",
+                "Startups"
+              ],
+              "highlights": [
+                "Reports 70% fewer fake property listings in ADREC’s first year on its platform",
+                "Teams in Abu Dhabi, Cairo and Toronto"
+              ],
+              "website_url": "",
+              "linkedin_url": "",
+              "clutch_url": "",
+              "designrush_url": "",
+              "scores": {
+                "design_taste": 9,
+                "process": 7,
+                "results": 6,
+                "team_depth": 7.5
+              },
+              "pricing_model": "Price agreed in writing before work starts"
+            },
+            {
               "slug": "digital-gravity",
               "agency_title": "Digital Gravity",
-              "rank": 7,
+              "rank": 8,
               "logo": {
                 "initials": "DG",
                 "gradient": "from-emerald-700 to-teal-900"
@@ -471,9 +521,111 @@
               }
             },
             {
+              "slug": "digitance-pro",
+              "agency_title": "Digitance Pro",
+              "rank": 9,
+              "logo": {
+                "initials": "DP",
+                "url": "/logos/digitance-pro.png"
+              },
+              "tagline": "Website design and development agency",
+              "description": "Abu Dhabi agency founded in 2017 that builds WordPress and Next.js websites in English and Arabic, along with mobile apps and SEO. Its portfolio is strongest in healthcare and construction. Clients include Dr Hussein Omar, Fortis Sync, Jasper Crystal and Safetech.",
+              "location": {
+                "city": "Abu Dhabi",
+                "state": "Abu Dhabi",
+                "country": "United Arab Emirates"
+              },
+              "team_size": "10 - 49",
+              "founded": 2017,
+              "min_project": "$1,000+",
+              "hourly_rate": "$50 - $99/hr",
+              "badges": [],
+              "services": [
+                "Web Development",
+                "WordPress Development",
+                "Next.js Development",
+                "Ecommerce Development",
+                "Arabic Websites",
+                "Website Maintenance",
+                "Web Design",
+                "SEO"
+              ],
+              "industries": [
+                "Healthcare",
+                "Construction",
+                "Real Estate",
+                "Automotive",
+                "Retail"
+              ],
+              "highlights": [
+                "More than 20 named projects in its portfolio",
+                "Builds right-to-left Arabic layouts"
+              ],
+              "website_url": "",
+              "linkedin_url": "",
+              "clutch_url": "",
+              "designrush_url": "",
+              "scores": {
+                "design_taste": 8.5,
+                "process": 9,
+                "results": 4,
+                "team_depth": 4.5
+              },
+              "pricing_model": "Quote per project"
+            },
+            {
+              "slug": "mmb-technology",
+              "agency_title": "MMB Technology",
+              "rank": 10,
+              "logo": {
+                "initials": "MT",
+                "gradient": "from-neutral-700 to-black"
+              },
+              "tagline": "Web and software development company",
+              "description": "Software company founded in 2010 with its office on Al Hamour Street, Abu Dhabi. Builds websites on WordPress, Next.js, Drupal and Magento, plus online stores and mobile apps. Projects on its site include Lucky Deal UAE, TheCloak and the yacht rental platform Dilan.",
+              "location": {
+                "city": "Abu Dhabi",
+                "state": "Abu Dhabi",
+                "country": "United Arab Emirates"
+              },
+              "team_size": "50 - 249",
+              "founded": 2010,
+              "min_project": "$5,000+",
+              "hourly_rate": "$50 - $99/hr",
+              "badges": [],
+              "services": [
+                "Web Development",
+                "WordPress Development",
+                "Ecommerce Development",
+                "CMS Development",
+                "Mobile App Development",
+                "Website Maintenance",
+                "UI/UX Design"
+              ],
+              "industries": [
+                "Real Estate",
+                "Retail",
+                "Travel & Hospitality"
+              ],
+              "highlights": [
+                "In business since 2010",
+                "Names its chief executive, CTO and project manager on its site"
+              ],
+              "website_url": "",
+              "linkedin_url": "",
+              "clutch_url": "",
+              "designrush_url": "",
+              "scores": {
+                "design_taste": 6,
+                "process": 5,
+                "results": 3,
+                "team_depth": 10
+              }
+            },
+            {
               "slug": "tequila",
               "agency_title": "Tequila",
-              "rank": 8,
+              "rank": 11,
               "logo": {
                 "initials": "T",
                 "url": "/logos/tequila.png"
@@ -523,6 +675,56 @@
                 "team_depth": 6.5
               },
               "pricing_model": "Fixed packages or custom quote"
+            },
+            {
+              "slug": "orientmct",
+              "agency_title": "OrientMCT",
+              "rank": 12,
+              "logo": {
+                "initials": "OM",
+                "url": "/logos/orientmct.png"
+              },
+              "tagline": "Technology, training and consulting firm",
+              "description": "Technology, training and consulting firm founded in 2013, with its head office on Electra Street, Abu Dhabi. Web development is 10% of its Clutch service mix, with work in Java, Drupal, React and .NET. Clients named on its site include ADNOC, TAQA and Abu Dhabi Digital Authority.",
+              "location": {
+                "city": "Abu Dhabi",
+                "state": "Abu Dhabi",
+                "country": "United Arab Emirates"
+              },
+              "team_size": "10 - 49",
+              "founded": 2013,
+              "min_project": "$5,000+",
+              "hourly_rate": "$25 - $49/hr",
+              "badges": [],
+              "services": [
+                "Web Development",
+                "Drupal Development",
+                "Ecommerce Development",
+                "Web App Development",
+                "Mobile App Development",
+                "UI/UX Design",
+                "QA Testing"
+              ],
+              "industries": [
+                "Government",
+                "Education",
+                "Energy",
+                "Manufacturing"
+              ],
+              "highlights": [
+                "24/7 managed support for live systems",
+                "Offices in Abu Dhabi, Karachi, Sydney and Toronto"
+              ],
+              "website_url": "",
+              "linkedin_url": "",
+              "clutch_url": "",
+              "designrush_url": "",
+              "scores": {
+                "design_taste": 4,
+                "process": 5,
+                "results": 3,
+                "team_depth": 7
+              }
             }
           ]
         }

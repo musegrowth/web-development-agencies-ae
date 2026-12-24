@@ -3,7 +3,7 @@ import Link from "next/link";
 import { pageMetadata } from "@/lib/metadata";
 import { Container } from "@/components/ui/container";
 import { categories, type CategoryGroup } from "@/lib/data/categories";
-import { publishedListicleSlugs } from "@/lib/listicle";
+import { cityPages, publishedListicleSlugs } from "@/lib/listicle";
 
 export const metadata = pageMetadata({
   title: "Sitemap",
@@ -33,6 +33,13 @@ export default function SitemapPage() {
         { label: "All Categories", href: "/categories" },
         { label: "All Services", href: "/categories/services" },
       ],
+    },
+    {
+      title: "Agencies by City",
+      links: cityPages().map(({ slug, city }) => ({
+        label: `Web Development Agencies in ${city.name}`,
+        href: `/categories/${slug}/${city.slug}`,
+      })),
     },
     ...GROUP_ORDER.map((group) => ({
       title: `${group} Agencies`,

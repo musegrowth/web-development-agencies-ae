@@ -183,7 +183,7 @@ export function FilterSidebar({
       ) : null}
 
       {/* Location --------------------------------------------------------- */}
-      {facets.locations.length ? (
+      {facets.locations.length > 1 ? (
         <FilterGroup title="Location" icon={MapPin}>
           <ul className="flex flex-col gap-0.5">
             <li>

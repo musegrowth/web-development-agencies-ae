@@ -1,5 +1,5 @@
 import { categories } from "@/lib/data/categories";
-import { getListicle } from "@/lib/listicle";
+import { cityPages, getListicle } from "@/lib/listicle";
 
 export type SearchItem = {
   kind: "specialism" | "agency";
@@ -23,6 +23,14 @@ export function buildSearchItems(): SearchItem[] {
     haystack: `${category.name} ${category.group} ${category.description}`.toLowerCase(),
   }));
 
+  const cityItems: SearchItem[] = cityPages().map(({ slug, city, count }) => ({
+    kind: "specialism",
+    label: `Web Development in ${city.name}`,
+    meta: `${count} agencies`,
+    href: `/categories/${slug}/${city.slug}`,
+    haystack: `web development agencies in ${city.name}`.toLowerCase(),
+  }));
+
   const ranking = getListicle("web-development");
   const agencies: SearchItem[] = (ranking?.agencies ?? []).map((agency) => ({
     kind: "agency",
@@ -33,5 +41,5 @@ export function buildSearchItems(): SearchItem[] {
     haystack: agency.searchIndex,
   }));
 
-  return [...specialisms, ...agencies];
+  return [...cityItems, ...specialisms, ...agencies];
 }
