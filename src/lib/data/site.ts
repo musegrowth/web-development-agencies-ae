@@ -45,7 +45,6 @@ export const footerNav: { title: string; links: NavLink[] }[] = [
       { label: "eCommerce Development", href: "/categories/ecommerce-development" },
       { label: "Shopify Development", href: "/categories/shopify-development" },
       { label: "WordPress Development", href: "/categories/wordpress-development" },
-      { label: "Arabic & Bilingual Websites", href: "/categories/arabic-website-development" },
       { label: "Web App Development", href: "/categories/web-app-development" },
     ],
   },

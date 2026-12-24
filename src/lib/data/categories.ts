@@ -5,14 +5,11 @@ import {
   Code2,
   Database,
   FileCode2,
-  Languages,
   LayoutTemplate,
   PencilRuler,
-  RefreshCw,
   ServerCog,
   ShoppingCart,
   Store,
-  Wrench,
   type LucideIcon,
 } from "lucide-react";
 
@@ -50,33 +47,6 @@ export const categories: Category[] = [
     icon: PencilRuler,
     description:
       "Websites coded around your content and processes when a ready-made theme is too limiting.",
-    agencies: 0,
-  },
-  {
-    slug: "arabic-website-development",
-    name: "Arabic & Bilingual Websites",
-    group: "Web Development",
-    icon: Languages,
-    description:
-      "English and Arabic websites with right-to-left layouts, Arabic typography and separate content for each language.",
-    agencies: 0,
-  },
-  {
-    slug: "website-redesign-migration",
-    name: "Website Redesign & Migration",
-    group: "Web Development",
-    icon: RefreshCw,
-    description:
-      "Rebuilds and platform moves that keep existing content, redirects and search rankings in place.",
-    agencies: 0,
-  },
-  {
-    slug: "website-maintenance",
-    name: "Website Maintenance & Support",
-    group: "Web Development",
-    icon: Wrench,
-    description:
-      "Updates, backups, security patches and fixes after launch, under an agreed response time.",
     agencies: 0,
   },
   /* eCommerce & CMS */

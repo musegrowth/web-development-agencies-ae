@@ -10,7 +10,7 @@ import { Container, Section } from "@/components/ui/container";
 export const metadata = pageMetadata({
   title: "Web Development Agencies by Service",
   description:
-    "Every web development service in the directory, from Shopify stores and Arabic websites to Laravel and React web apps.",
+    "Every web development service in the directory, from Shopify and WordPress sites to Laravel and React web apps.",
   path: "/categories/services",
 });
 

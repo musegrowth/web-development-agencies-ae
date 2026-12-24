@@ -85,8 +85,8 @@ export default function SubmitProjectPage() {
                   {categories.length}
                 </p>
                 <p className="mt-1 text-xs text-muted-foreground">
-                  web development services you can brief, from Arabic websites to
-                  custom web apps. Agencies are added as our editors verify them.
+                  web development services you can brief, from company
+                  websites to custom web apps. Agencies are added as our editors verify them.
                 </p>
               </Reveal>
             </aside>

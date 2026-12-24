@@ -48,7 +48,6 @@ export const metadata: Metadata = {
     "web development companies in Abu Dhabi",
     "ecommerce development UAE",
     "Shopify developers Dubai",
-    "Arabic website development",
   ],
   authors: [{ name: siteConfig.name }],
   // Fallback only, e.g. for the 404 page. Every page sets its own tags through

@@ -17,6 +17,12 @@ const nextConfig: NextConfig = {
         destination: "https://www.webdevelopmentagencies.ae/:path*",
         permanent: true,
       },
+      // Service pages removed in December 2026.
+      ...["arabic-website-development", "website-redesign-migration", "website-maintenance"].map((slug) => ({
+        source: `/categories/${slug}`,
+        destination: "/categories/web-development",
+        permanent: true,
+      })),
     ];
   },
 };
